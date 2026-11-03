@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-10-10",
+  "checked_on": "2026-11-04",
   "timezone": "America/Los_Angeles",
   "sources": [
     {
@@ -329,9 +329,9 @@
       "venue": null,
       "registration": "required",
       "url": "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary",
-      "checked_on": "2026-10-07",
+      "checked_on": "2026-11-04",
       "note_ja": "JTBツアー参加者は優先予約。オンライン申込は9/18締切。2025年は当日枠の参加例あり。",
-      "public_note_ja": "JTBツアー参加者は優先予約。オンライン申込は9/18締切。2025年は当日枠の参加例あり。",
+      "public_note_ja": "2026はJTBツアー申込者限定（8/19告知）。オンライン受付は9/18に終了。日時・会場はJTBページに未掲載。",
       "intent": "maybe"
     },
     {
@@ -377,7 +377,7 @@
       "venue": "The Venetian",
       "registration": "none",
       "url": "https://aws.amazon.com/events/reinvent/experiences/expo/",
-      "checked_on": "2026-10-07",
+      "checked_on": "2026-11-04",
       "note_ja": "Expoは月16:00から木まで",
       "public_note_ja": "Expoは月16:00から木まで",
       "intent": "maybe"

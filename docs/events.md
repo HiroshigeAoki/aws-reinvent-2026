@@ -2,7 +2,7 @@
 
 # イベント一覧
 
-編集元は `data/events.json`。確認日: 2026-10-10。日時は `America/Los_Angeles`。
+編集元は `data/events.json`。確認日: 2026-11-04。日時は `America/Los_Angeles`。
 
 ## 2026-11-29（日）
 
