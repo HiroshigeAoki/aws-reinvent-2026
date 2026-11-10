@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-11-04",
+  "checked_on": "2026-11-11",
   "timezone": "America/Los_Angeles",
   "sources": [
     {
@@ -288,16 +288,16 @@
     },
     {
       "id": "keynote-thu-am",
-      "title": "Technology Innovations Keynote",
-      "title_ja": "Technology Innovations基調講演（木・朝）",
+      "title": "Technical Innovations Keynote",
+      "title_ja": "Technical Innovations基調講演（木・朝）",
       "category": "keynote",
       "date": "2026-12-03",
       "starts_at": "2026-12-03T08:30:00-08:00",
       "ends_at": "2026-12-03T10:00:00-08:00",
       "venue": "The Venetian",
       "registration": "unknown",
-      "url": "https://aws.amazon.com/events/reinvent/agenda/",
-      "checked_on": "2026-10-10",
+      "url": "https://aws.amazon.com/events/reinvent/sessions/keynotes/",
+      "checked_on": "2026-11-11",
       "note_ja": "GHJ305と重なるため配信で見る",
       "public_note_ja": null,
       "intent": "skip"
@@ -352,8 +352,8 @@
     },
     {
       "id": "dev-quest",
-      "title": "/dev/quest",
-      "title_ja": "アクティビティ達成で限定SWAG",
+      "title": "/builder/quest",
+      "title_ja": "アクティビティ達成で限定SWAG（旧/dev/quest）",
       "category": "activity",
       "date": null,
       "starts_at": null,
@@ -361,9 +361,9 @@
       "venue": null,
       "registration": "unknown",
       "url": "https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/",
-      "checked_on": "2026-10-07",
+      "checked_on": "2026-11-11",
       "note_ja": "期間中ずっと",
-      "public_note_ja": "期間中ずっと",
+      "public_note_ja": "月〜木。カードは日曜12〜17時(PT)のRoad to re:Inventか、月曜からBuilder Loft/Builder Zoneで受け取る。Builder Centerのプロフィールを事前に作る。",
       "intent": "maybe"
     },
     {

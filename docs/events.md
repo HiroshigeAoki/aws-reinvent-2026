@@ -2,7 +2,7 @@
 
 # イベント一覧
 
-編集元は `data/events.json`。確認日: 2026-11-04。日時は `America/Los_Angeles`。
+編集元は `data/events.json`。確認日: 2026-11-11。日時は `America/Los_Angeles`。
 
 ## 2026-11-29（日）
 
@@ -44,7 +44,7 @@
 
 | 時間 | イベント | 種類 | 会場 | 登録 | 予定 | 予約との関係 | メモ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 08:30–10:00 | [Technology Innovations基調講演（木・朝）（Technology Innovations Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 未確認 | 見送り | 重なる: GHJ305 | GHJ305と重なるため配信で見る |
+| 08:30–10:00 | [Technical Innovations基調講演（木・朝）（Technical Innovations Keynote）](<https://aws.amazon.com/events/reinvent/sessions/keynotes/>) | 基調講演 | The Venetian | 未確認 | 見送り | 重なる: GHJ305 | GHJ305と重なるため配信で見る |
 | 18:30–22:30 | [公式パーティー（re:Play）](<https://aws.amazon.com/events/reinvent/agenda/>) | パーティー | Allegiant Stadium | 不要 | 行く | なし | 各ホテルから無料シャトル |
 
 ## 日付未定
@@ -53,7 +53,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 時刻未定 | [新発表をその日に試せるExpoエリア（AWS Village）](<https://aws.amazon.com/events/reinvent/experiences/expo/>) | Expo | The Venetian | 不要 | 検討 | — | Expoは月16:00から木まで |
 | 時刻未定 | [AWSテーマのミニゴルフ（月〜木）（Byte Club）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | Expo | 未確認 | 未確認 | — | — | — |
-| 時刻未定 | [アクティビティ達成で限定SWAG（/dev/quest）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | 未確認 | 未確認 | 検討 | — | 期間中ずっと |
+| 時刻未定 | [アクティビティ達成で限定SWAG（旧/dev/quest）（/builder/quest）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | 未確認 | 未確認 | 検討 | — | 期間中ずっと |
 | 時刻未定 | [ジャパンナイト（Japan Night）](<https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary>) | 日本向け | 未確認 | 必要 | 検討 | — | JTBツアー参加者は優先予約。オンライン申込は9/18締切。2025年は当日枠の参加例あり。 |
 
 ## 出典
