@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-10-07",
+  "checked_on": "2026-11-12",
   "venues": [
     {
       "id": "encore",
@@ -104,7 +104,7 @@
     {
       "id": "badge_pickup_airport",
       "title_ja": "バッジ受付の場所と時間(2026)",
-      "body_ja": "公式日程では、バッジ受付はThe VenetianとMGM Grand(日10〜20時、月6:30〜21時、火〜木6:30〜20時)と、空港T1・T3(日・月7:00〜23:59)。Caesars Forumの日曜10〜18時はキックオフ企画で、バッジ受付ではない。Mandalay Bayは今年の会場に含まれない。",
+      "body_ja": "公式日程では、バッジ受付はThe VenetianとMGM Grand(日10〜20時、月はMGM Grand 6:30〜21時・Venetian 6:30〜17:30、火〜木6:30〜20時)と、空港T1・T3(日・月7:00〜23:59)。Caesars Forumの日曜10〜18時はキックオフ企画で、バッジ受付ではない。Mandalay Bayは今年の会場に含まれない。",
       "year": 2026,
       "source": "https://aws.amazon.com/events/reinvent/agenda/"
     },
@@ -633,7 +633,7 @@
       "id": "badge-pickup-sunday",
       "category": "出入国・乗り継ぎ",
       "title_ja": "バッジ受取は日曜から（土曜到着では受け取れない）",
-      "body_ja": "2026の公式日程では、バッジ受付は日曜11/29が空港7:00〜23:59、ホテル10:00〜20:00。月曜はホテル6:30〜21:00。土曜11/28に着いても受付は始まっていない。",
+      "body_ja": "2026の公式日程では、バッジ受付は日曜11/29が空港7:00〜23:59、ホテル10:00〜20:00。月曜はMGM Grand 6:30〜21:00、Venetian 6:30〜17:30。土曜11/28に着いても受付は始まっていない。",
       "year": 2026,
       "sources": [
         "https://aws.amazon.com/events/reinvent/agenda/"
@@ -1223,7 +1223,7 @@
   "day_flow": [
     {
       "time": "07:00",
-      "what_ja": "バッジ受付は月〜木とも6:30開始（月はホテル21:00まで、火〜木は20:00まで）。受取がまだなら朝一で。",
+      "what_ja": "バッジ受付は月〜木とも6:30開始（月はMGM Grand 21:00・Venetian 17:30まで、火〜木は20:00まで）。受取がまだなら朝一で。",
       "year": 2026,
       "source": "https://aws.amazon.com/events/reinvent/agenda/"
     },
