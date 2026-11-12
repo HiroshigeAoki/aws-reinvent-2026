@@ -34,11 +34,11 @@
 
 | 時間 | イベント | 種類 | 会場 | 登録 | 予定 | 予約との関係 | メモ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 06:00 | [5Kラン（歩きも可）（The re:Invent Run）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | Allegiant Stadium | 必要 | 検討 | なし | 時刻未発表。朝ならTNC302-Rの前で慌ただしい |
+| 06:00 | [5Kラン（歩きも可）（The re:Invent Run）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | Allegiant Stadium | 必要 | 行く | なし | 出る。6:00開始、Allegiant Stadium。申込は11/30〜12/2にVenetian Level 2のAttendee Experience Desk（火曜は8:00から開く）。8:30からTNC302-R（Caesars Palace）なので、終わったらすぐ移動 |
 | 08:30–10:00 | [Data & AI基調講演（水・朝）（Data & AI Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 不要 | 見送り | 重なる: TNC302-R | TNC302-Rと重なるため配信で見る |
-| 15:00–16:00 | [パートナー基調講演（水・午後）（Partner Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 不要 | 見送り | 移動注意: COM328-R1, DAT410-R | 16:30からMGMでCOM328-R1のため配信で見る |
-| 16:30–18:00 | [Expoハッピーアワー（Happy hour in Expo）](<https://aws.amazon.com/events/reinvent/agenda/>) | レセプション | The Venetian | 不要 | — | 重なる: COM328-R1 | COM328-R1（MGM）終了後なら終盤だけ |
-| 18:00–20:00 | [パートナー主催の交流会（水）（Network with peers and AWS Partners）](<https://aws.amazon.com/events/reinvent/agenda/>) | レセプション | Caesars Palace / The Venetian / Wynn \| Encore | 未確認 | — | 移動注意: COM328-R1 | — |
+| 15:00–16:00 | [パートナー基調講演（水・午後）（Partner Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 不要 | 見送り | 移動注意: DAT410-R | 配信で見る。COM328-R1を外したので、Venetianにいれば現地でも見られる |
+| 16:30–18:00 | [Expoハッピーアワー（Happy hour in Expo）](<https://aws.amazon.com/events/reinvent/agenda/>) | レセプション | The Venetian | 不要 | 行く | なし | COM328-R1を外したので最初から出られる。DAT410-R（MGM、14:30終了）のあとVenetianへ移動 |
+| 18:00–20:00 | [パートナー主催の交流会（水）（Network with peers and AWS Partners）](<https://aws.amazon.com/events/reinvent/agenda/>) | レセプション | Caesars Palace / The Venetian / Wynn \| Encore | 未確認 | — | なし | — |
 | 時刻未定 | [MTGナイト（Magic: The Gathering Night）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | 未確認 | 未確認 | — | — | 曜日は公式ページ上の表記から推定 |
 
 ## 2026-12-03（木）

@@ -97,21 +97,6 @@
       ]
     },
     {
-      "id": "COM328-R1",
-      "year": 2026,
-      "status": "reserved",
-      "prep": [
-        {
-          "task_ja": "OpenTelemetryのトレース・メトリクス・ログの関係を復習する",
-          "done": false
-        },
-        {
-          "task_ja": "修正PRを自動で出すときに入れたい歯止めを考えておく",
-          "done": false
-        }
-      ]
-    },
-    {
       "id": "GHJ305",
       "year": 2026,
       "status": "reserved",

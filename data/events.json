@@ -218,9 +218,9 @@
       "registration": "required",
       "url": "https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/",
       "checked_on": "2026-11-13",
-      "note_ja": "時刻未発表。朝ならTNC302-Rの前で慌ただしい",
+      "note_ja": "出る。6:00開始、Allegiant Stadium。申込は11/30〜12/2にVenetian Level 2のAttendee Experience Desk（火曜は8:00から開く）。8:30からTNC302-R（Caesars Palace）なので、終わったらすぐ移動",
       "public_note_ja": "6:00開始。申込は11/30〜12/2に、Venetian Level 2のAttendee Experience Deskで（JTBの事前説明会資料（11/12））。",
-      "intent": "maybe"
+      "intent": "go"
     },
     {
       "id": "magic-the-gathering-night",
@@ -250,7 +250,7 @@
       "registration": "none",
       "url": "https://aws.amazon.com/events/reinvent/agenda/",
       "checked_on": "2026-11-13",
-      "note_ja": "16:30からMGMでCOM328-R1のため配信で見る",
+      "note_ja": "配信で見る。COM328-R1を外したので、Venetianにいれば現地でも見られる",
       "public_note_ja": "予約不要。Venetian Level 2のBallroom E。（JTBの事前説明会資料（11/12））",
       "intent": "skip"
     },
@@ -266,9 +266,9 @@
       "registration": "none",
       "url": "https://aws.amazon.com/events/reinvent/agenda/",
       "checked_on": "2026-11-13",
-      "note_ja": "COM328-R1（MGM）終了後なら終盤だけ",
+      "note_ja": "COM328-R1を外したので最初から出られる。DAT410-R（MGM、14:30終了）のあとVenetianへ移動",
       "public_note_ja": "ExpoはVenetian Level 2のHall B（JTBの事前説明会資料（11/12））。",
-      "intent": null
+      "intent": "go"
     },
     {
       "id": "networking-wed",
