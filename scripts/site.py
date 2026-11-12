@@ -33,7 +33,7 @@ OUT_DIR = ROOT / "local-data" / "site"
 CONFIG = ROOT / "local-data" / "site.json"
 MANIFEST_HOOK = Path.home() / ".claude" / "hooks" / "html-artifact-manifest.sh"
 WEEKDAYS = "月火水木金土日"
-TIP_CATEGORIES = ("準備・荷造り", "出入国・乗り継ぎ", "ホテル", "移動", "セッション・予約", "持ち物・服装", "食事", "体調", "通信・お金", "夜・イベント", "英語・現地", "天気", "緊急時", "空き時間", "ショー", "カジノ", "観光・買い物")
+TIP_CATEGORIES = ("準備・荷造り", "出入国・乗り継ぎ", "ホテル", "移動", "セッション・予約", "日本語サポート", "持ち物・服装", "食事", "体調", "通信・お金", "夜・イベント", "英語・現地", "天気", "緊急時", "空き時間", "ショー", "カジノ", "観光・買い物")
 PRIVATE_GUIDE = ROOT / "private" / "guide-private.json"
 REFRESH_STATUS = ROOT / "local-data" / "refresh" / "latest.json"
 # Daily refresh outcome -> label on the personal page; "error"/"skipped" get the review badge.
@@ -57,6 +57,7 @@ VENUE_CSS = "\n".join(f".c-{name}{{--pbg:{bg};--pfg:{fg}}}" for name, (bg, fg) i
 CSS = """
 :root{color-scheme:light;--venuebg:#fbe3cf;--venuefg:#8a3d06;--stnbg:#dcedf4;--bg:#f7f6f3;--card:#fff;--fg:#1f2328;--mut:#5f6670;--line:#e3e1dc;--acc:#b4530f;--acc2:#0f6b8f;--warn:#9a3b00;--warnbg:#fff1e5;--chip:#efece6;--ok:#1b6e3a}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:56px}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
 a{color:var(--acc2)}
 .wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
@@ -135,6 +136,40 @@ details.more{margin:4px 0 12px}
 details.more summary{cursor:pointer;color:var(--acc2);font-size:.9rem;padding:4px 0}
 details.more summary:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 footer{margin-top:40px;color:var(--mut);font-size:.82rem}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 12px;padding:6px 16px;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a,nav.days a,nav.toc a{flex:none;display:inline-block;padding:5px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--fg);text-decoration:none;white-space:nowrap}
+nav.days,nav.toc{gap:6px;margin:0 0 10px}
+nav.days a{font-variant-numeric:tabular-nums}
+details.cat{margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+details.cat>summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary::after{content:"＋";color:var(--acc2);font-weight:400}
+details.cat[open]>summary::after{content:"−"}
+details.cat>summary .n{margin-left:auto;font-weight:400;font-size:.8rem;color:var(--mut)}
+details.cat>summary:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+details.cat>.cards{padding:0 10px 10px}
+details.cat .c{background:var(--bg)}
+.c p,td{overflow-wrap:anywhere}
+@media (max-width:640px){
+body{font-size:16px;line-height:1.7}
+.wrap{padding:16px 16px 56px}
+h1{font-size:1.35rem;line-height:1.4}
+h2{font-size:1.15rem;margin:28px 0 10px}
+.cards{grid-template-columns:1fr;gap:8px}
+.scroll{overflow-x:visible}
+table.stack{background:none;font-size:.95rem}
+table.stack,table.stack tbody{display:block}
+table.stack tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 8px}
+table.stack tr.hd{display:none}
+table.stack td{display:block;border:0;padding:2px 0 2px 4.6em;position:relative;min-height:1.7em}
+table.stack td::before{content:attr(data-l);position:absolute;left:0;top:4px;width:4.2em;color:var(--mut);font-size:.76rem;font-weight:400;line-height:1.5}
+table.stack td.nil{display:none}
+table.stack td:first-child{font-weight:700}
+table.stack td.tm{white-space:normal}
+.mapwrap{margin:0 -16px 12px;padding:0 16px}
+a.pl,span.pl{white-space:normal}
+}
 """
 
 
@@ -258,7 +293,35 @@ def year_badge(year: Any, current: int, sources: Any = None) -> str:
     return f'<span class="badge">{h(year)}年の情報</span>'
 
 
+TABLE = re.compile(r"<table>(.*?)</table>", re.S)
+EMPTY_CELL = re.compile(r"\s*(—|<span class=\"mut\">—</span>)?\s*")
+
+
+def stackable(html: str) -> str:
+    """Label every cell with its column header so that a phone can show each row as a card (CSS only)."""
+    def convert(match: re.Match) -> str:
+        rows = match.group(1).split("<tr>")
+        heads = [re.sub(r"<[^>]+>", "", cell) for cell in re.findall(r"<th>(.*?)</th>", rows[1], re.S)] if len(rows) > 1 else []
+        if not heads:
+            return match.group(0)
+        out = [rows[0], rows[1].replace("</tr>", "", 1)]
+        for row in rows[2:]:
+            cells = re.split(r"(<td[^>]*>)", row)
+            if (len(cells) - 1) // 2 != len(heads):
+                return match.group(0)
+            for i, head in enumerate(heads):
+                tag, content = cells[1 + 2 * i], cells[2 + 2 * i].split("</td>")[0]
+                nil = EMPTY_CELL.fullmatch(content) is not None
+                classes = re.search(r'class="([^"]*)"', tag)
+                names = ((classes.group(1) + " ") if classes else "") + ("nil" if nil else "")
+                cells[1 + 2 * i] = f'<td{f' class="{names.strip()}"' if names.strip() else ""} data-l="{h(head)}">'
+            out.append("".join(cells))
+        return '<table class="stack"><tr class="hd">' + out[1] + "</tr>" + "".join("<tr>" + row for row in out[2:]) + "</table>"
+    return TABLE.sub(convert, html)
+
+
 def page(title: str, head_meta: str, body: str) -> str:
+    body = stackable(body)
     return (
         "<!doctype html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
@@ -494,7 +557,7 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
     body = [
         "<h1>AWS re:Invent 2026 現地ガイド</h1>",
         f'<p class="lead">ラスベガスで2026-11-30〜12-04に開催（受付は11/29から）。時刻はすべて現地時間（PST、UTC−8）。最終更新は{h(built_on)}。</p>',
-        f"<nav>{nav}</nav>",
+        f'<nav class="top">{nav}</nav>',
         '<div class="note">公式発表前の項目は「未確認」と書いています。'
         '過去年の情報には年を付けました。2026年は変わることがあるので、最終確認は公式ページと公式アプリで行ってください。</div>',
         '<h2 id="events">日別イベント</h2>',
@@ -503,8 +566,11 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
     by_day: dict[str | None, list[dict[str, Any]]] = {}
     for entry in events["events"]:
         by_day.setdefault(entry["date"], []).append(entry)
-    for day in sorted(by_day, key=lambda d: d or "9999"):
-        body.append(f"<h3>{h(day_label(day) if day else '日付未定')}</h3>")
+    days = sorted(by_day, key=lambda d: d or "9999")
+    body.append('<nav class="days">' + "".join(
+        f'<a href="#d-{h(day or "tbd")}">{h(day_label(day).replace("（", " ").replace("）", "") if day else "日付未定")}</a>' for day in days) + "</nav>")
+    for day in days:
+        body.append(f"<h3 id=\"d-{h(day or 'tbd')}\">{h(day_label(day) if day else '日付未定')}</h3>")
         body.append('<div class="scroll"><table><tr><th>時間</th><th>イベント</th><th>種類</th><th>会場</th><th>登録</th><th>メモ</th></tr>')
         def order(entry):
             start = parse_time(entry["starts_at"], "starts_at")
@@ -573,21 +639,21 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
                         f'<td>{h(mode)}</td><td class="tm">{h(minutes)}</td><td>{rich(walk.get("note_ja") or "—", places)} '
                         f'<span class="src">{link(walk["source"], "出典")}</span></td><td>{year_badge(walk.get("year"), year, walk.get("source"))}</td></tr>')
         body.append("</table></div>")
-    body.append('<h2 id="tips">過去の参加者のTips</h2>'
-                '<p class="mut">過去の参加レポートで繰り返し挙がっている点を要約しました。出典を開くと元の記事を読めます。</p>')
+    body.append('<h2 id="tips">Tips</h2>'
+                '<p class="mut">過去の参加レポートと、JTBの事前説明会資料（2026年11月）の要点をまとめました。項目名を押すと開きます。出典を開くと元の記事を読めます。</p>')
     tips = guide.get("tips", [])
     used = [c for c in TIP_CATEGORIES if any(t["category"] == c for t in tips)]
     body.append('<nav class="toc">' + "".join(f'<a href="#tip-{i}">{h(c)}</a>' for i, c in enumerate(used)) + "</nav>")
     for i, category in enumerate(used):
         selected = [t for t in tips if t["category"] == category]
-        body.append(f'<h3 id="tip-{i}">{h(category)}</h3><div class="cards">')
+        body.append(f'<details class="cat" id="tip-{i}"><summary>{h(category)}<span class="n">{len(selected)}件</span></summary><div class="cards">')
         for tip in selected:
             sources = " ".join(link(url, f"出典{i + 1}") for i, url in enumerate(tip["sources"]))
             if tip.get("origin") == "handover":
                 sources = '<span class="badge b-ev">社内の引き継ぎ</span> ' + sources
             body.append(f'<div class="c"><h4>{rich(tip["title_ja"], places)}</h4><p>{rich(tip["body_ja"], places)}</p>'
                         f'<div class="src">{year_badge(tip.get("year"), year, tip.get("sources"))} {sources}</div></div>')
-        body.append("</div>")
+        body.append("</div></details>")
     body.append('<h2 id="links">リンク</h2><ul>')
     for item in guide.get("links", []):
         body.append(f'<li>{link(item["url"], item["title"])}: {rich(item["why_ja"], places)}</li>')

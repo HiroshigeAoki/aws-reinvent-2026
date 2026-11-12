@@ -45,6 +45,18 @@ class SharedPageTests(unittest.TestCase):
         self.assertNotIn("A101", html)
         self.assertNotIn("検討", html)
 
+    def test_tables_carry_column_labels_for_phone_cards(self):
+        html = build_shared(events(public_note_ja=None), guide(), "2026-10-07")
+        self.assertIn('<table class="stack"><tr class="hd"><th>時間</th>', html)
+        self.assertIn('<td class="tm" data-l="時間">16:00–19:00</td>', html)
+        self.assertIn('<td class="nil" data-l="メモ">—</td>', html)
+        self.assertIn('<nav class="days"><a href="#d-2026-11-30">11/30 月</a></nav>', html)
+        self.assertIn('<h3 id="d-2026-11-30">', html)
+
+    def test_tip_categories_fold(self):
+        html = build_shared(events(), guide(), "2026-10-07")
+        self.assertIn('<details class="cat" id="tip-0"><summary>持ち物・服装<span class="n">1件</span></summary>', html)
+
     def test_text_is_escaped_and_no_script(self):
         html = build_shared(events(), guide(), "2026-10-07")
         self.assertIn("歩きやすい靴&lt;b&gt;", html)
@@ -174,7 +186,7 @@ class PersonalPageTests(unittest.TestCase):
         html = build_personal(catalog(session()), events(), schedule(item("A101", "reserved")),
                               None, "2026-10-07T14:00:00+09:00", "2026-10-07", merged)
         self.assertIn('<span class="badge b-meal">食事</span> 昼食', html)
-        self.assertIn("<td>目安</td>", html)
+        self.assertIn('data-l="状態">目安</td>', html)
 
     def test_travel_plans_get_their_own_badge(self):
         trip = {"kind": "travel", "title_ja": "ラスベガス着", "starts_at": "2026-11-28T16:25:00-08:00", "venue": "LAS"}
@@ -182,7 +194,7 @@ class PersonalPageTests(unittest.TestCase):
         html = build_personal(catalog(session()), events(), schedule(item("A101", "reserved")),
                               None, "2026-10-07T14:00:00+09:00", "2026-10-07", merged)
         self.assertIn('<span class="badge b-trip">移動</span> ラスベガス着', html)
-        self.assertIn("<td>確定</td>", html)
+        self.assertIn('data-l="状態">確定</td>', html)
 
     def test_private_plans_need_title_and_times(self):
         with self.assertRaises(ValidationError):

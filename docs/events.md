@@ -2,7 +2,7 @@
 
 # イベント一覧
 
-編集元は `data/events.json`。確認日: 2026-11-11。日時は `America/Los_Angeles`。
+編集元は `data/events.json`。確認日: 2026-11-13。日時は `America/Los_Angeles`。
 
 ## 2026-11-29（日）
 
@@ -10,21 +10,22 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 10:00–20:00 | [バッジ受け取り（日）（Badge pickup）](<https://aws.amazon.com/events/reinvent/agenda/>) | その他 | MGM Grand / The Venetian | 不要 | — | なし | — |
 | 10:00–18:00 | [日曜キックオフ（SWAG・事前準備）（Sunday kickoff）](<https://aws.amazon.com/events/reinvent/agenda/>) | その他 | Caesars Forum / The Venetian | 不要 | — | なし | — |
-| 時刻未定 | [ハッカソン決勝の観戦（Road to re:Invent 2026: The Hackathon You Have to See to Believe）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | 未確認 | 未確認 | 検討 | — | 日付は公式ページ上の曜日表記から推定。時刻・会場は未発表。 |
+| 12:00 | [ハッカソン決勝の観戦（Road to re:Invent 2026: The Hackathon You Have to See to Believe）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | Caesars Forum | 未確認 | 検討 | なし | 日付は公式ページ上の曜日表記から推定。時刻・会場は未発表。 |
 
 ## 2026-11-30（月）
 
 | 時間 | イベント | 種類 | 会場 | 登録 | 予定 | 予約との関係 | メモ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 16:00–19:00 | [Expoウェルカムレセプション（Welcome reception in Expo）](<https://aws.amazon.com/events/reinvent/agenda/>) | レセプション | The Venetian | 不要 | 検討 | 重なる: GHJ306-S | GHJ306-S終了後の17時以降に参加 |
-| 19:30–20:45 | [開発者向け基調講演（月・夜）（Developer Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 未確認 | — | なし | — |
+| 19:30–20:45 | [開発者向け基調講演（月・夜）（Developer Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 不要 | — | なし | — |
 
 ## 2026-12-01（火）
 
 | 時間 | イベント | 種類 | 会場 | 登録 | 予定 | 予約との関係 | メモ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 08:30–10:30 | [CEO基調講演（CEO Keynote featuring Matt Garman）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 未確認 | 行く | なし | 現地で見る。7時頃から並び、同時通訳の受信機を取る |
+| 08:30–10:30 | [CEO基調講演（CEO Keynote featuring Matt Garman）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 不要 | 行く | なし | 現地で見る。7時頃から並び、同時通訳の受信機を取る |
 | 18:00–20:00 | [パートナー主催の交流会（火）（Network with peers and AWS Partners）](<https://aws.amazon.com/events/reinvent/agenda/>) | レセプション | Caesars Palace / The Venetian | 未確認 | — | 移動注意: SEC304 | — |
+| 19:00–21:00 | [ジャパンナイト（Japan Night）](<https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary>) | 日本向け | Wynn | 必要 | 検討 | なし | JTBツアー参加者は優先予約。オンライン申込は9/18締切。2025年は当日枠の参加例あり。 |
 | 時刻未定 | [D&Dミニチュア作り（Dungeons and Dragons: Miniature Mixer）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | 未確認 | 未確認 | — | — | 曜日は公式ページ上の表記から推定 |
 | 時刻未定 | [ボードゲームナイト（Game Night）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | 未確認 | 不要 | — | — | 曜日は公式ページ上の表記から推定 |
 | 時刻未定 | [Jeff BarrのAWSクイズ大会（Trivia Night with Jeff Barr）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | 未確認 | 未確認 | 検討 | — | 曜日は公式ページ上の表記から推定 |
@@ -33,18 +34,19 @@
 
 | 時間 | イベント | 種類 | 会場 | 登録 | 予定 | 予約との関係 | メモ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 08:30–10:00 | [Data & AI基調講演（水・朝）（Data & AI Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 未確認 | 見送り | 重なる: TNC302-R | TNC302-Rと重なるため配信で見る |
-| 15:00–16:00 | [パートナー基調講演（水・午後）（Partner Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 未確認 | 見送り | 移動注意: COM328-R1, DAT410-R | 16:30からMGMでCOM328-R1のため配信で見る |
+| 06:00 | [5Kラン（歩きも可）（The re:Invent Run）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | Allegiant Stadium | 必要 | 検討 | なし | 時刻未発表。朝ならTNC302-Rの前で慌ただしい |
+| 08:30–10:00 | [Data & AI基調講演（水・朝）（Data & AI Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 不要 | 見送り | 重なる: TNC302-R | TNC302-Rと重なるため配信で見る |
+| 15:00–16:00 | [パートナー基調講演（水・午後）（Partner Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 不要 | 見送り | 移動注意: COM328-R1, DAT410-R | 16:30からMGMでCOM328-R1のため配信で見る |
 | 16:30–18:00 | [Expoハッピーアワー（Happy hour in Expo）](<https://aws.amazon.com/events/reinvent/agenda/>) | レセプション | The Venetian | 不要 | — | 重なる: COM328-R1 | COM328-R1（MGM）終了後なら終盤だけ |
 | 18:00–20:00 | [パートナー主催の交流会（水）（Network with peers and AWS Partners）](<https://aws.amazon.com/events/reinvent/agenda/>) | レセプション | Caesars Palace / The Venetian / Wynn \| Encore | 未確認 | — | 移動注意: COM328-R1 | — |
 | 時刻未定 | [MTGナイト（Magic: The Gathering Night）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | 未確認 | 未確認 | — | — | 曜日は公式ページ上の表記から推定 |
-| 時刻未定 | [5Kラン（歩きも可）（The re:Invent Run）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | Allegiant Stadium | 未確認 | 検討 | — | 時刻未発表。朝ならTNC302-Rの前で慌ただしい |
 
 ## 2026-12-03（木）
 
 | 時間 | イベント | 種類 | 会場 | 登録 | 予定 | 予約との関係 | メモ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 08:30–10:00 | [Technical Innovations基調講演（木・朝）（Technical Innovations Keynote）](<https://aws.amazon.com/events/reinvent/sessions/keynotes/>) | 基調講演 | The Venetian | 未確認 | 見送り | 重なる: GHJ305 | GHJ305と重なるため配信で見る |
+| 08:30–10:00 | [Technical Innovations基調講演（木・朝）（Technical Innovations Keynote）](<https://aws.amazon.com/events/reinvent/sessions/keynotes/>) | 基調講演 | The Venetian | 不要 | 見送り | 重なる: GHJ305 | GHJ305と重なるため配信で見る |
+| 15:00–17:00 | [日本語のまとめセッション（Japan Wrap-up Session）](<https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary>) | 日本向け | The Venetian | 不要 | — | 重なる: SEC341 | — |
 | 18:30–22:30 | [公式パーティー（re:Play）](<https://aws.amazon.com/events/reinvent/agenda/>) | パーティー | Allegiant Stadium | 不要 | 行く | なし | 各ホテルから無料シャトル |
 
 ## 日付未定
@@ -54,7 +56,6 @@
 | 時刻未定 | [新発表をその日に試せるExpoエリア（AWS Village）](<https://aws.amazon.com/events/reinvent/experiences/expo/>) | Expo | The Venetian | 不要 | 検討 | — | Expoは月16:00から木まで |
 | 時刻未定 | [AWSテーマのミニゴルフ（月〜木）（Byte Club）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | Expo | 未確認 | 未確認 | — | — | — |
 | 時刻未定 | [アクティビティ達成で限定SWAG（旧/dev/quest）（/builder/quest）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | 未確認 | 未確認 | 検討 | — | 期間中ずっと |
-| 時刻未定 | [ジャパンナイト（Japan Night）](<https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary>) | 日本向け | 未確認 | 必要 | 検討 | — | JTBツアー参加者は優先予約。オンライン申込は9/18締切。2025年は当日枠の参加例あり。 |
 
 ## 出典
 

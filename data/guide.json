@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-12",
+  "checked_on": "2026-11-13",
   "venues": [
     {
       "id": "encore",
@@ -39,11 +39,11 @@
     {
       "id": "caesars_palace",
       "name": "Caesars Palace",
-      "role_ja": "2026の会場。具体的な役割は未公表。",
+      "role_ja": "セッション会場。ヘルプデスクがあり、食事はPool LevelのJulius 12で出る（JTBの事前説明会資料（11/12））。",
       "lat": 36.11663,
       "lon": -115.17676,
       "year": 2026,
-      "source": "https://aws.amazon.com/events/reinvent/faqs/",
+      "source": "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary",
       "label_side": "left",
       "color": "indigo"
     },
@@ -76,7 +76,7 @@
     {
       "id": "shuttle_official",
       "title_ja": "無料の公式シャトル",
-      "body_ja": "徒歩圏外の会場間とre:Playへ、会議時間中は連続運行される。利用には有効なバッジが必要。詳細な路線と時刻は秋に公開予定とされている。",
+      "body_ja": "徒歩圏外の会場間とre:Playへ、会議時間中は連続運行される。利用には有効なバッジが必要。路線と時刻は、開催が近づくとAWS Eventsアプリで見られるようになる。",
       "year": 2026,
       "source": "https://aws.amazon.com/events/reinvent/faqs/"
     },
@@ -145,11 +145,11 @@
     {
       "from": "venetian",
       "to": "mgm_grand",
-      "minutes": null,
+      "minutes": 20,
       "mode": "shuttle",
-      "note_ja": "MGMとMandalay Bayはシャトル必須という体験談（2025）。分数は未確認。",
-      "year": 2025,
-      "source": "https://blog.serverworks.co.jp/reinvent2025-try-and-tips"
+      "note_ja": "シャトルで約20分。徒歩なら約35分、タクシーなら約10分（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "source": "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
     }
   ],
   "tips": [
@@ -165,13 +165,44 @@
       ]
     },
     {
+      "id": "cards-two",
+      "category": "準備・荷造り",
+      "title_ja": "クレジットカードは2枚以上、JCB以外も",
+      "body_ja": "決済端末との相性で使えないことがあるので2枚以上持つ。JCBは使えない場合があり、VisaかMastercard、American Expressが勧められている。ホテルのチェックインでも提示を求められる。チップや緊急時のために現金も少し持つ（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
+      ]
+    },
+    {
       "id": "esta-fee",
       "category": "出入国・乗り継ぎ",
       "title_ja": "ESTAは40ドル",
-      "body_ja": "2025-09-30から申請料が21ドルから40ドルに上がった。承認済みか出発前に確認する。",
+      "body_ja": "2025-09-30から申請料が21ドルから40ドルに上がった。承認済みか出発前に確認する。 JTBの事前説明会資料（11/12）は、出発の2週間前までの申請を求めている。偽サイトが多いので、公式サイト（esta.cbp.dhs.gov）から申請する。",
       "year": 2025,
       "sources": [
-        "https://www.bal.com/immigration-news/united-states-new-cbp-immigration-related-fees-take-effect-sept-30"
+        "https://www.bal.com/immigration-news/united-states-new-cbp-immigration-related-fees-take-effect-sept-30",
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
+      ]
+    },
+    {
+      "id": "immigration-docs",
+      "category": "出入国・乗り継ぎ",
+      "title_ja": "入国審査に備えて印刷しておく書類",
+      "body_ja": "別室での聞き取りになると携帯電話を操作できない。ホテル名の入った日程表、参加登録の完了メール（件名は「AWS re:Invent 2026 | Registration confirmation」）、英語の名刺を紙で持つ。目的は会議への参加と答える。現地で稼ぐ仕事と受け取られると質問が増える（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
+      ]
+    },
+    {
+      "id": "ebola-declaration",
+      "category": "出入国・乗り継ぎ",
+      "title_ja": "エボラ熱に関する申告書",
+      "body_ja": "米国に入る人は、過去21日以内にコンゴ民主共和国に滞在していないことを申告する。日本の出発空港で案内される（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
@@ -254,6 +285,16 @@
       "year": 2026,
       "sources": [
         "https://aws.amazon.com/events/reinvent/faqs/"
+      ]
+    },
+    {
+      "id": "campus-times",
+      "category": "移動",
+      "title_ja": "会場間の移動時間の目安（2026年）",
+      "body_ja": "Venetianの入口からExpoまで徒歩約10分。ExpoからHarrah'sまで徒歩約20分で、ExpoのLevel 2からSHOT Bridgeを渡るとCaesars Forumへ出られる。VenetianとMGM Grandの間は、徒歩約35分、タクシー約10分、シャトル約20分（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
@@ -364,20 +405,22 @@
       "id": "t_ses_keynote",
       "category": "セッション・予約",
       "title_ja": "基調講演は早朝から並ぶ",
-      "body_ja": "2026の基調講演はThe Venetianで、11/30(月)19:30〜20:45が開発者向け、12/1(火)8:30〜10:30がCEO、12/2(水)8:30〜10:00がData & AI、15:00〜16:00がパートナー向け、12/3(木)8:30〜10:00がTechnical Innovations。早朝から並ぶ体験談は2025のもの。Expoは火・水10〜18時、木10〜16時。",
+      "body_ja": "2026の基調講演はThe Venetianで、11/30(月)19:30〜20:45が開発者向け、12/1(火)8:30〜10:30がCEO、12/2(水)8:30〜10:00がData & AI、15:00〜16:00がパートナー向け、12/3(木)8:30〜10:00がTechnical Innovations。早朝から並ぶ体験談は2025のもの。Expoは火・水10〜18時、木10〜16時。 会場はLevel 2のBallroom Eで、予約は要らない。CEO基調講演は遅くとも1時間半前の到着が勧められている（JTBの事前説明会資料（11/12））。",
       "year": 2026,
       "sources": [
-        "https://aws.amazon.com/events/reinvent/agenda/"
+        "https://aws.amazon.com/events/reinvent/agenda/",
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
       "id": "t_ses_translation",
       "category": "セッション・予約",
       "title_ja": "基調講演は日本語の同時通訳あり",
-      "body_ja": "公式FAQによると、基調講演の多言語翻訳に日本語が含まれる。受信方法は現地で確認する。",
+      "body_ja": "公式FAQによると、基調講演の多言語翻訳に日本語が含まれる。会場で日本語の同時通訳レシーバーが配られる予定（JTBの事前説明会資料（11/12））。",
       "year": 2026,
       "sources": [
-        "https://aws.amazon.com/events/reinvent/faqs/"
+        "https://aws.amazon.com/events/reinvent/faqs/",
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
@@ -508,10 +551,11 @@
       "id": "t_night_replay",
       "category": "夜・イベント",
       "title_ja": "re:Playは参加パスに含まれる",
-      "body_ja": "公式パーティre:Playはフルカンファレンスパスに含まれ、ゲスト参加は350ドルの別パス。シャトルが出る。",
+      "body_ja": "公式パーティre:Playはフルカンファレンスパスに含まれ、ゲスト参加は350ドルの別パス。シャトルが出る。 事前登録は要らず、バッジを持っていく（パスポートは不要）。入場に時間がかかるので、荷物は部屋に置く（JTBの事前説明会資料（11/12））。",
       "year": 2026,
       "sources": [
-        "https://aws.amazon.com/events/reinvent/faqs/"
+        "https://aws.amazon.com/events/reinvent/faqs/",
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
@@ -633,10 +677,11 @@
       "id": "badge-pickup-sunday",
       "category": "出入国・乗り継ぎ",
       "title_ja": "バッジ受取は日曜から（土曜到着では受け取れない）",
-      "body_ja": "2026の公式日程では、バッジ受付は日曜11/29が空港7:00〜23:59、ホテル10:00〜20:00。月曜はMGM Grand 6:30〜21:00、Venetian 6:30〜17:30。土曜11/28に着いても受付は始まっていない。",
+      "body_ja": "2026の公式日程では、バッジ受付は日曜11/29が空港7:00〜23:59、ホテル10:00〜20:00。月曜はMGM Grand 6:30〜21:00、Venetian 6:30〜17:30。土曜11/28に着いても受付は始まっていない。 受け取りには写真付き身分証（パスポート）とBadge pickup codeが要り、顔写真の事前登録が勧められている。SwagはVenetianのHall Cで配るので、バッジの次に寄る（JTBの事前説明会資料（11/12））。",
       "year": 2026,
       "sources": [
-        "https://aws.amazon.com/events/reinvent/agenda/"
+        "https://aws.amazon.com/events/reinvent/agenda/",
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
@@ -657,6 +702,16 @@
       "year": 2026,
       "sources": [
         "https://lasvegaswonders.com/?p=8850"
+      ]
+    },
+    {
+      "id": "hotel-amenities",
+      "category": "ホテル",
+      "title_ja": "歯ブラシとスリッパは持参する",
+      "body_ja": "JTBツアーの宿（MGM GrandとHarrah's）は、備え付けがシャンプー、リンス、ボディソープだけ。ミニバーは動かしただけで課金されることがあるので触らない。客室のWi-Fiは無料で、Harrah'sは2台まで（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
@@ -749,28 +804,39 @@
       "id": "meal-any-venue",
       "category": "食事",
       "title_ja": "朝食は泊まっていないホテルの会場でも食べられる",
-      "body_ja": "食事はre:Inventの会場で出るもので、宿泊先とは関係ない。2025年はHarrah's泊の参加者がCaesars Forumの会場で朝食をとっている。2026年はMGM Grandも会場なので、MGM Grand泊なら館内の会場で食べてから移動できる見込み（2026年の提供場所は未公表）。",
-      "year": 2025,
+      "body_ja": "食事はre:Inventの会場で出るもので、宿泊先とは関係ない。2025年はHarrah's泊の参加者がCaesars Forumの会場で朝食をとっている。2026年はMGM GrandのLevel 1 Marquee Ballroomでも出るので、MGM Grand泊なら館内で食べてから移動できる（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
       "sources": [
         "https://blog.serverworks.co.jp/2025/12/03/022336",
-        "https://aws.amazon.com/events/reinvent/faqs/"
+        "https://aws.amazon.com/events/reinvent/faqs/",
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
       "id": "meal-times",
       "category": "食事",
-      "title_ja": "朝食は7時〜9時頃、昼食は11時〜14時頃（2024年）",
-      "body_ja": "2024年は朝食が7:00〜9:00頃、昼食が11:00〜14:00頃。食事の時間を考えずにセッションを入れると食べ損ねるので、朝8:00の枠がある日は早めに会場へ行く。2026年の時刻は未公表。",
-      "year": 2024,
+      "title_ja": "朝食は7〜9時、昼食は11〜13時（2026年）",
+      "body_ja": "JTBの事前説明会資料（11/12）によると、朝食は月〜金の7:00〜9:00、昼食は月〜木の11:00〜13:00。金曜は昼食が出ず、朝食もVenetianとWynnだけ。昼食が13時で終わるので、12:30に終わる枠のあとは急ぐ。",
+      "year": 2026,
       "sources": [
-        "https://blog.serverworks.co.jp/2024/12/05/060807"
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
+      ]
+    },
+    {
+      "id": "meal-places",
+      "category": "食事",
+      "title_ja": "食事が出る場所（2026年）",
+      "body_ja": "Caesars ForumはLevel 1のLower Plaza Tent、Caesars PalaceはPool LevelのJulius 12、MGM GrandはLevel 1のMarquee Ballroom、VenetianはLevel 1のHall G、WynnはConvention PromenadeのLafite 7。金曜の朝食はVenetianとWynnだけ（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
       "id": "meals-included",
       "category": "食事",
       "title_ja": "朝食・昼食・軽食はパスに含まれる",
-      "body_ja": "フルカンファレンスの日は、朝食、昼食、軽食が提供され、アレルゲン表示がある。ハラール、コーシャは事前注文制。2026年の提供時刻と場所は未公表。",
+      "body_ja": "フルカンファレンスの日は、朝食、昼食、軽食が提供され、アレルゲン表示がある。ハラール、コーシャは事前注文制。時刻と場所は、この下の2枚を参照。",
       "year": 2026,
       "sources": [
         "https://aws.amazon.com/events/reinvent/faqs/"
@@ -790,11 +856,12 @@
       "id": "drugstore-cheap",
       "category": "食事",
       "title_ja": "水と軽食はドラッグストアが安い",
-      "body_ja": "ホテルの売店に比べて、街中のドラッグストアなら水や軽食が半額以下という報告がある。MGM近くにWalgreens（3767 S Las Vegas Blvd）があり、店は24時間営業、薬局窓口は早く閉まる。",
+      "body_ja": "ホテルの売店に比べて、街中のドラッグストアなら水や軽食が半額以下という報告がある。MGM近くにWalgreens（3767 S Las Vegas Blvd）があり、店は24時間営業、薬局窓口は早く閉まる。 MGM Grandの近くにはABC Stores（徒歩3分、8〜24時）、Target（徒歩5分、7〜22時）、CVS（徒歩12分、24時間）もある。Harrah'sの近くはWalgreensが徒歩3分と8分、CVSが徒歩10分で、どれも24時間（JTBの事前説明会資料（11/12））。",
       "year": 2025,
       "sources": [
         "https://www.qes.co.jp/media/aws/a699",
-        "https://dyme.earth/blog/destinations/pharmacies-and-hospitals-near-hotels-on-las-vegas-strip"
+        "https://dyme.earth/blog/destinations/pharmacies-and-hospitals-near-hotels-on-las-vegas-strip",
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
@@ -863,6 +930,26 @@
       ]
     },
     {
+      "id": "fun-spots",
+      "category": "夜・イベント",
+      "title_ja": "物販と体験コーナーの場所",
+      "body_ja": "AWS Merch StoreはVenetian Level 1。Customer ShowcaseとKiro Galaxy RunはCaesars Forum Level 1。Datadog ObservaballはVenetian Level 1のCasanova Foyer。Tattoos and piercingsはMGM Grand Level 3。5Kランと、re:Playでのチキン早食い大会（先着40人）は、Venetian Level 2 Artist FoyerのAttendee Experience Deskで申し込む。デスクが開くのは月10:00、火8:00、水〜金10:30（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
+      ]
+    },
+    {
+      "id": "japan-night-access",
+      "category": "夜・イベント",
+      "title_ja": "Japan Nightの会場（Wynn）への行き方",
+      "body_ja": "MGM Grandからは徒歩約50分、タクシーで約15分（WynnのSouth Gateで降りる）。モノレールならMGM Grand駅からHarrah's/LINQ駅まで約6分、そこから徒歩約25分。Harrah'sからは徒歩約25分。The Palazzoからは陸橋でWynnへ渡れる（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
+      ]
+    },
+    {
       "id": "alcohol-21",
       "category": "英語・現地",
       "title_ja": "飲酒とカジノは21歳以上、身分証を持つ",
@@ -888,11 +975,12 @@
       "id": "night-safety",
       "category": "英語・現地",
       "title_ja": "夜は比較的安全でも荷物に注意",
-      "body_ja": "会場ガイドには、比較的安全だが危険な地域もあると書かれている。2025には会場でパスポートを落として焦った体験談がある。貴重品は身につけ、夜の移動は人通りのある道を選ぶ。",
+      "body_ja": "会場ガイドには、比較的安全だが危険な地域もあると書かれている。2025には会場でパスポートを落として焦った体験談がある。貴重品は身につけ、夜の移動は人通りのある道を選ぶ。 JTBの事前説明会資料（11/12）は、ノースストリップとフレモント・ストリート周辺で犯罪が多いとしている。",
       "year": 2025,
       "sources": [
         "https://dev.classmethod.jp/articles/how-to-walk-lasvegas-2024/",
-        "https://blog.serverworks.co.jp/lost-passport-at-las-vegas"
+        "https://blog.serverworks.co.jp/lost-passport-at-las-vegas",
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
@@ -921,11 +1009,12 @@
       "id": "lost-passport-steps",
       "category": "緊急時",
       "title_ja": "パスポートを失くしたときの順番",
-      "body_ja": "まずre:Inventのヘルプデスク、会場のセキュリティ、日本語ツアーデスクに連絡し、落とし物窓口へ問い合わせる。見つからなければ警察の届出と、ロサンゼルスでの渡航書手続き。用意するもの：紛失届、写真45×35mm、航空券確認書、ESTA控え、戸籍謄本など。",
+      "body_ja": "まずre:Inventのヘルプデスク、会場のセキュリティ、日本語ツアーデスクに連絡し、落とし物窓口へ問い合わせる。見つからなければ警察の届出と、ロサンゼルスでの渡航書手続き。用意するもの：紛失届、写真45×35mm、航空券確認書、ESTA控え、戸籍謄本など。 ラスベガスに領事館はなく、サンフランシスコかロサンゼルスの総領事館に予約して出向く。手数料は25ドルで現金のみ（JTBの事前説明会資料（11/12））。",
       "year": 2025,
       "sources": [
         "https://blog.serverworks.co.jp/lost-passport-at-las-vegas",
-        "https://dev.classmethod.jp/articles/reinvent2017-report-what-do-you-do-if-you-lost-your-id/"
+        "https://dev.classmethod.jp/articles/reinvent2017-report-what-do-you-do-if-you-lost-your-id/",
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     },
     {
@@ -989,6 +1078,46 @@
       "sources": [
         "https://weatherspark.com/m/2228/12/Average-Weather-in-December-in-Las-Vegas-Nevada-United-States",
         "https://www.surf-life.blue/us/sunrisesunset/las-vegas-nv/202612/"
+      ]
+    },
+    {
+      "id": "jp-support-desk",
+      "category": "日本語サポート",
+      "title_ja": "Japanサポートデスク",
+      "body_ja": "Venetian Level 1のCasanova 607。基調講演やExpoの会場の1つ下の階にある。月〜木は9:00〜17:00、金は9:00〜12:00。JTBのスタッフが対応し、ツアー以外の参加者も使える（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
+      ]
+    },
+    {
+      "id": "jp-expo-tour",
+      "category": "日本語サポート",
+      "title_ja": "Expoを日本語で回るツアー",
+      "body_ja": "パートナー展示を日本語で案内する。12/1〜12/3に1日7コース（最終日は午前だけ）、1回50〜60分、各回先着15人、1人2回まで。申込は、11/30が9:00〜15:00にCasanova 607と、16:00〜19:00にExpo内のATW Japan Zone。12/1以降は10:00〜16:00にATW Japan Zone。申し込むとリストバンドを渡される（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
+      ]
+    },
+    {
+      "id": "jp-atw",
+      "category": "日本語サポート",
+      "title_ja": "ExpoのAWS Japanコーナー",
+      "body_ja": "ExpoのGlobal Impact Zoneにある「Around the World」に、AWS Japanの担当者がいる。Physical AIのデモがあり、飲み物と軽食も出る。内容の質問を日本語でできる（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
+      ]
+    },
+    {
+      "id": "jp-tour-channels",
+      "category": "日本語サポート",
+      "title_ja": "JTBツアーの連絡手段",
+      "body_ja": "ツアー参加者はアプリ「Trip Loop」で現地の案内を受け、スタッフに質問できる。日本でダウンロードを済ませ、出発空港で配られるコース専用のQRコードを読む。現地ではWi-FiとBluetoothを入れる。一部の情報はXの @jtb_awstour2026 でも出る（JTBの事前説明会資料（11/12））。",
+      "year": 2026,
+      "sources": [
+        "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
       ]
     }
   ],
@@ -1229,9 +1358,9 @@
     },
     {
       "time": "07:00",
-      "what_ja": "朝食。2024年は各会場で7:00〜9:00頃に出た。泊まっているホテルとは関係なく、会場で食べられる。2026年の時刻は未公表。",
-      "year": 2024,
-      "source": "https://blog.serverworks.co.jp/2024/12/05/060807"
+      "what_ja": "朝食は7:00〜9:00（月〜金）。泊まっているホテルとは関係なく、会場で食べられる。金曜はVenetianとWynnだけ。",
+      "year": 2026,
+      "source": "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
     },
     {
       "time": "08:00",
@@ -1252,10 +1381,10 @@
       "source": "https://aws.amazon.com/events/reinvent/agenda/"
     },
     {
-      "time": "12:00",
-      "what_ja": "昼食。2024年は各会場で11:00〜14:00頃に出た。2026年の時刻は未公表で、会場の案内を現地で確認する。",
-      "year": 2024,
-      "source": "https://blog.serverworks.co.jp/2024/12/05/060807"
+      "time": "11:00",
+      "what_ja": "昼食は11:00〜13:00（月〜木）。金曜は昼食が出ない。",
+      "year": 2026,
+      "source": "https://event.jtbbwt.com/event/46a58fa2-50b2-45f3-bf77-30a47168cbae/summary"
     },
     {
       "time": "15:00",
