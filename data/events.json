@@ -208,7 +208,7 @@
     },
     {
       "id": "reinvent-run",
-      "title": "The re:Invent Run",
+      "title": "re:Invent 5K Run",
       "title_ja": "5Kラン（歩きも可）",
       "category": "activity",
       "date": "2026-12-02",
@@ -217,9 +217,9 @@
       "venue": "Allegiant Stadium",
       "registration": "required",
       "url": "https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/",
-      "checked_on": "2026-11-13",
+      "checked_on": "2026-11-14",
       "note_ja": "出る。6:00開始、Allegiant Stadium。申込は11/30〜12/2にVenetian Level 2のAttendee Experience Desk（火曜は8:00から開く）。8:30からTNC302-R（Caesars Palace）なので、終わったらすぐ移動",
-      "public_note_ja": "6:00開始。申込は11/30〜12/2に、Venetian Level 2のAttendee Experience Deskで（JTBの事前説明会資料（11/12））。",
+      "public_note_ja": "6:00開始。申込は11/30〜12/2に、Venetian Level 2のAttendee Experience Deskで（JTBの事前説明会資料（11/12））。参加はMichael J. Fox Foundationの支援になる（公式）。",
       "intent": "go"
     },
     {

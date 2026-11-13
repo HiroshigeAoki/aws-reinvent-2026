@@ -34,7 +34,7 @@
 
 | 時間 | イベント | 種類 | 会場 | 登録 | 予定 | 予約との関係 | メモ |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 06:00 | [5Kラン（歩きも可）（The re:Invent Run）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | Allegiant Stadium | 必要 | 行く | なし | 出る。6:00開始、Allegiant Stadium。申込は11/30〜12/2にVenetian Level 2のAttendee Experience Desk（火曜は8:00から開く）。8:30からTNC302-R（Caesars Palace）なので、終わったらすぐ移動 |
+| 06:00 | [5Kラン（歩きも可）（re:Invent 5K Run）](<https://aws.amazon.com/events/reinvent/experiences/uniquely-reinvent/>) | アクティビティ | Allegiant Stadium | 必要 | 行く | なし | 出る。6:00開始、Allegiant Stadium。申込は11/30〜12/2にVenetian Level 2のAttendee Experience Desk（火曜は8:00から開く）。8:30からTNC302-R（Caesars Palace）なので、終わったらすぐ移動 |
 | 08:30–10:00 | [Data & AI基調講演（水・朝）（Data & AI Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 不要 | 見送り | 重なる: TNC302-R | TNC302-Rと重なるため配信で見る |
 | 15:00–16:00 | [パートナー基調講演（水・午後）（Partner Keynote）](<https://aws.amazon.com/events/reinvent/agenda/>) | 基調講演 | The Venetian | 不要 | 見送り | 移動注意: DAT410-R | 配信で見る。COM328-R1を外したので、Venetianにいれば現地でも見られる |
 | 16:30–18:00 | [Expoハッピーアワー（Happy hour in Expo）](<https://aws.amazon.com/events/reinvent/agenda/>) | レセプション | The Venetian | 不要 | 行く | なし | COM328-R1を外したので最初から出られる。DAT410-R（MGM、14:30終了）のあとVenetianへ移動 |
