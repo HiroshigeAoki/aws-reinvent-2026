@@ -40,7 +40,7 @@ REFRESH_STATUS = ROOT / "local-data" / "refresh" / "latest.json"
 REFRESH_OUTCOMES = {"unchanged": "変化なし", "changed": "更新あり", "skipped": "スキップ", "error": "失敗"}
 # Private plan kind -> (badge class, badge label, status column).
 PLAN_KINDS = {None: ("b-ev", "非公開", "行く"), "meal": ("b-meal", "食事", "目安"), "travel": ("b-trip", "移動", "確定"),
-              "prep": ("b-prep", "予習", "目安"), "show": ("b-ev", "ショー", "行く"), "sight": ("b-ev", "観光", "行く")}
+              "prep": ("b-prep", "予習", "目安"), "show": ("b-ev", "ショー", "確定"), "sight": ("b-ev", "観光", "確定")}
 
 # Venue colors: (bg, text). Venues pick one by name in guide.json.
 VENUE_COLORS = {
@@ -563,7 +563,7 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
         '過去年の情報には年を付けました。2026年は変わることがあるので、最終確認は公式ページと公式アプリで行ってください。</div>',
         '<h2 id="events">日別イベント</h2>',
         f'<p class="mut">確認日は{h(events["checked_on"])}。セッション以外の全体イベントです。'
-        + ('種類が「ショー」「観光」の行は、同行メンバーで行く予定のものです（公式イベントではありません）。'
+        + ('種類が「ショー」「観光」の行は、同行メンバーで行くことが決まっているものです（公式イベントではありません）。'
            if any(p.get("shared") is True for p in guide.get("plans", [])) else "") + '</p>',
     ]
     by_day: dict[str | None, list[dict[str, Any]]] = {}
