@@ -179,6 +179,22 @@ class PersonalPageTests(unittest.TestCase):
         self.assertIn("非公開", html)
         self.assertNotIn("招待パーティー", build_shared(events(), merged, "2026-10-07"))
 
+    def test_shared_flag_puts_a_plan_on_both_pages_without_its_private_note(self):
+        show = {"kind": "show", "shared": True, "title_ja": "O（シルク・ドゥ・ソレイユ）", "url": "https://example.com/o",
+                "starts_at": "2026-11-29T21:00:00-08:00", "ends_at": "2026-11-29T22:30:00-08:00", "venue": "Bellagio",
+                "note_ja": "チケット未購入", "public_note_ja": "開場は30分前"}
+        merged = merge_guides(guide(), {"checked_on": "2026-10-07", "plans": [show]})
+        shared = build_shared(events(), merged, "2026-10-07")
+        self.assertIn("O（シルク・ドゥ・ソレイユ）", shared)
+        self.assertIn("開場は30分前", shared)
+        self.assertIn("ショー", shared)
+        self.assertIn('id="d-2026-11-29"', shared)
+        self.assertNotIn("チケット未購入", shared)
+        personal = build_personal(catalog(session()), events(), schedule(item("A101", "reserved")),
+                                  None, "2026-10-07T14:00:00+09:00", "2026-10-07", merged)
+        self.assertIn("チケット未購入", personal)
+        self.assertIn("ショー", personal)
+
     def test_meal_plans_get_their_own_badge(self):
         meal = {"kind": "meal", "title_ja": "昼食", "starts_at": "2026-11-30T12:00:00-08:00",
                 "ends_at": "2026-11-30T13:00:00-08:00", "venue": "Venetian"}

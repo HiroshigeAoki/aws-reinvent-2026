@@ -40,7 +40,7 @@ REFRESH_STATUS = ROOT / "local-data" / "refresh" / "latest.json"
 REFRESH_OUTCOMES = {"unchanged": "変化なし", "changed": "更新あり", "skipped": "スキップ", "error": "失敗"}
 # Private plan kind -> (badge class, badge label, status column).
 PLAN_KINDS = {None: ("b-ev", "非公開", "行く"), "meal": ("b-meal", "食事", "目安"), "travel": ("b-trip", "移動", "確定"),
-              "prep": ("b-prep", "予習", "目安")}
+              "prep": ("b-prep", "予習", "目安"), "show": ("b-ev", "ショー", "行く"), "sight": ("b-ev", "観光", "行く")}
 
 # Venue colors: (bg, text). Venues pick one by name in guide.json.
 VENUE_COLORS = {
@@ -270,7 +270,8 @@ def merge_guides(public: Any, private: Any) -> dict[str, Any]:
         merged[collection] = list(guide.get(collection, [])) + list(private.get(collection, []))
     if private.get("stay"):
         merged["stay"] = private["stay"]
-    # Personal plans (invitations, free time) live only in the overlay; build_shared never reads them.
+    # Personal plans (invitations, free time) live only in the overlay. build_shared shows only the
+    # plans flagged "shared": true (e.g. shows booked with travel companions), and only their public_note_ja.
     merged["plans"] = list(private.get("plans", []))
     return merged
 
@@ -561,11 +562,20 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
         '<div class="note">公式発表前の項目は「未確認」と書いています。'
         '過去年の情報には年を付けました。2026年は変わることがあるので、最終確認は公式ページと公式アプリで行ってください。</div>',
         '<h2 id="events">日別イベント</h2>',
-        f'<p class="mut">確認日は{h(events["checked_on"])}。セッション以外の全体イベントです。</p>',
+        f'<p class="mut">確認日は{h(events["checked_on"])}。セッション以外の全体イベントです。'
+        + ('種類が「ショー」「観光」の行は、同行メンバーで行く予定のものです（公式イベントではありません）。'
+           if any(p.get("shared") is True for p in guide.get("plans", [])) else "") + '</p>',
     ]
     by_day: dict[str | None, list[dict[str, Any]]] = {}
     for entry in events["events"]:
         by_day.setdefault(entry["date"], []).append(entry)
+    for plan in guide.get("plans", []):
+        if plan.get("shared") is True:
+            start = parse_time(plan["starts_at"], "starts_at")
+            by_day.setdefault(start.astimezone(zone).date().isoformat(), []).append(
+                {"id": plan["title_ja"], "title": None, "title_ja": plan["title_ja"], "url": plan.get("url"),
+                 "starts_at": plan["starts_at"], "ends_at": plan.get("ends_at"), "venue": plan.get("venue"),
+                 "public_note_ja": plan.get("public_note_ja"), "plan": PLAN_KINDS.get(plan.get("kind"), PLAN_KINDS[None])[1]})
     days = sorted(by_day, key=lambda d: d or "9999")
     body.append('<nav class="days">' + "".join(
         f'<a href="#d-{h(day or "tbd")}">{h(day_label(day).replace("（", " ").replace("）", "") if day else "日付未定")}</a>' for day in days) + "</nav>")
@@ -578,13 +588,15 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
         for entry in sorted(by_day[day], key=order):
             start = parse_time(entry["starts_at"], "starts_at")
             end = parse_time(entry["ends_at"], "ends_at")
-            title = link(entry["url"], entry["title_ja"] or entry["title"])
-            if entry["title_ja"]:
+            title = link(entry["url"], entry["title_ja"] or entry["title"]) if is_text(entry["url"]) else h(entry["title_ja"])
+            if entry["title_ja"] and entry["title"]:
                 title += f'<br><span class="en">{h(entry["title"])}</span>'
+            kind = entry["plan"] if "plan" in entry else EVENT_CATEGORIES[entry["category"]]
+            registration = "チケット要" if "plan" in entry else EVENT_REGISTRATION[entry["registration"]]
             body.append(
                 f'<tr><td class="tm">{h(clock(start, end, zone))}</td><td>{title}</td>'
-                f'<td>{h(EVENT_CATEGORIES[entry["category"]])}</td><td>{rich(entry["venue"] or "未確認", places)}</td>'
-                f'<td>{h(EVENT_REGISTRATION[entry["registration"]])}</td><td>{rich(entry.get("public_note_ja") or "—", places)}</td></tr>'
+                f'<td>{h(kind)}</td><td>{rich(entry["venue"] or "未確認", places)}</td>'
+                f'<td>{h(registration)}</td><td>{rich(entry.get("public_note_ja") or "—", places)}</td></tr>'
             )
         body.append("</table></div>")
     if guide.get("day_flow"):
