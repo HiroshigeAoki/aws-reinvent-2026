@@ -270,6 +270,48 @@ class PersonalPageTests(unittest.TestCase):
                               None, "2026-10-07T14:00:00+09:00", "2026-10-07", refresh=refresh)
         self.assertIn('<span class="badge b-rev">要確認</span>', html)
 
+    def test_whats_new_shows_on_personal_page_only(self):
+        digest = {"updated_at": "2026-11-25T07:05:00+09:00", "items": [
+            {"title": "Cognito CIMD<b>", "url": "https://example.com/cimd", "posted": "2026-11-19",
+             "reviews": [{"project": "app-a", "verdict": "adopt (in progress)", "reason": "MCP sign-in <x>"}]},
+            {"title": "Polly voice cloning", "url": "https://example.com/polly", "posted": "2026-11-19",
+             "reviews": [{"project": "app-b", "verdict": "skip", "reason": "rights decision"}]},
+        ]}
+        html = build_personal(catalog(session()), events(), schedule(item("A101", "reserved")),
+                              None, "2026-10-07T14:00:00+09:00", "2026-10-07", whats_new=digest)
+        self.assertIn("最新の発表", html)
+        self.assertIn('href="https://example.com/cimd"', html)
+        self.assertIn("Cognito CIMD&lt;b&gt;", html)
+        self.assertIn("MCP sign-in &lt;x&gt;", html)
+        self.assertIn("app-a", html)
+        self.assertLess(html.index("Cognito CIMD"), html.index("<details"))
+        self.assertGreater(html.index("Polly voice cloning"), html.index("<details"))
+        self.assertNotIn("最新の発表", build_shared(events(), guide(), "2026-10-07"))
+
+    def test_whats_new_flags_urgent_cost_items(self):
+        digest = {"updated_at": "2026-11-25T07:05:00+09:00", "items": [
+            {"title": "WAF simplified pricing", "url": "https://example.com/waf", "posted": "2026-11-23",
+             "reviews": [{"project": "app-c", "verdict": "adopt-now (COST, act before 2027-02-01)",
+                          "reason": "many load balancers"}]}]}
+        html = build_personal(catalog(session()), events(), schedule(item("A101", "reserved")),
+                              None, "2026-10-07T14:00:00+09:00", "2026-10-07", whats_new=digest)
+        self.assertIn('<span class="badge b-rev">要確認</span>', html)
+
+    def test_whats_new_shows_trial_notes(self):
+        digest = {"updated_at": "2026-11-25T07:05:00+09:00", "items": [
+            {"title": "API security with WAF", "url": "https://example.com/api", "posted": "2026-11-23",
+             "reviews": [{"project": "app-a", "verdict": "try", "reason": "staging"}],
+             "trial_ja": "stagingで検出を1か月"}]}
+        html = build_personal(catalog(session()), events(), schedule(item("A101", "reserved")),
+                              None, "2026-10-07T14:00:00+09:00", "2026-10-07", whats_new=digest)
+        self.assertIn("試したメモ", html)
+        self.assertIn("stagingで検出を1か月", html)
+
+    def test_no_whats_new_section_without_digest(self):
+        html = build_personal(catalog(session()), events(), schedule(item("A101", "reserved")),
+                              None, "2026-10-07T14:00:00+09:00", "2026-10-07")
+        self.assertNotIn("最新の発表", html)
+
     def test_review_note_must_be_text(self):
         with self.assertRaises(ValidationError):
             check_schedule(catalog(session()), schedule(dict(item("A101", "reserved"), review_ja=3)))

@@ -36,6 +36,8 @@ WEEKDAYS = "月火水木金土日"
 TIP_CATEGORIES = ("準備・荷造り", "出入国・乗り継ぎ", "ホテル", "移動", "セッション・予約", "日本語サポート", "持ち物・服装", "食事", "体調", "通信・お金", "夜・イベント", "英語・現地", "天気", "緊急時", "空き時間", "ショー", "カジノ", "観光・買い物")
 PRIVATE_GUIDE = ROOT / "private" / "guide-private.json"
 REFRESH_STATUS = ROOT / "local-data" / "refresh" / "latest.json"
+# AWS What's New items with each project main's adoption verdict (private/whats-new-tools/digest.py).
+WHATS_NEW = ROOT / "local-data" / "whats-new" / "digest.json"
 # Daily refresh outcome -> label on the personal page; "error"/"skipped" get the review badge.
 REFRESH_OUTCOMES = {"unchanged": "変化なし", "changed": "更新あり", "skipped": "スキップ", "error": "失敗"}
 # Private plan kind -> (badge class, badge label, status column).
@@ -729,9 +731,47 @@ def refresh_note(refresh: dict[str, Any] | None) -> list[str]:
     return ["".join(parts)]
 
 
+URGENT_VERDICT = re.compile(r"adopt-now|urgent|cost|security", re.I)
+
+
+def whats_new_section(digest: dict[str, Any] | None) -> list[str]:
+    """AWS announcements with each project main's verdict (local-data/whats-new/digest.json); personal page only."""
+    items = [i for i in (digest or {}).get("items") or [] if is_text(i.get("title"))]
+    if not items:
+        return []
+
+    def acts(entry: dict[str, Any]) -> bool:
+        return any(str(r.get("verdict", "")).startswith(("adopt", "try", "already"))
+                   for r in entry.get("reviews") or [])
+
+    def render(entry: dict[str, Any]) -> str:
+        title = link(entry["url"], entry["title"]) if is_text(entry.get("url")) else h(entry["title"])
+        urgent = any(URGENT_VERDICT.search(str(r.get("verdict", ""))) for r in entry.get("reviews") or [])
+        flag = ' <span class="badge b-rev">要確認</span>' if urgent else ""
+        lines = "".join(f'<li><b>{h(r.get("project", ""))}</b> {h(r.get("verdict", ""))}: '
+                        f'<span class="mut">{h(r.get("reason", ""))}</span></li>'
+                        for r in entry.get("reviews") or [])
+        trial = (f'<br><b>試したメモ</b>: {h(entry["trial_ja"])}' if is_text(entry.get("trial_ja")) else "")
+        return (f'<li>{title}{flag} <span class="mut">{h(entry.get("posted", ""))}</span>'
+                f'{trial}<ul>{lines}</ul></li>')
+
+    act = sorted((i for i in items if acts(i)), key=lambda i: i.get("posted", ""), reverse=True)
+    rest = sorted((i for i in items if not acts(i)), key=lambda i: i.get("posted", ""), reverse=True)
+    updated = digest.get("updated_at") if is_text(digest.get("updated_at")) else ""
+    body = ["<h2>最新の発表（What's New）</h2>",
+            f'<p class="lead">各プロジェクトのmainが採用を判断。採用・試す{len(act)}件、見送り{len(rest)}件。'
+            f'更新は{h(updated[:16].replace("T", " "))}。</p>']
+    if act:
+        body.append("<ul>" + "".join(render(i) for i in act) + "</ul>")
+    if rest:
+        body.append(f"<details><summary>見送り（{len(rest)}件）</summary><ul>"
+                    + "".join(render(i) for i in rest) + "</ul></details>")
+    return body
+
+
 def build_personal(catalog: dict[str, Any], events: dict[str, Any], schedule: dict[str, Any],
                    shared_url: str | None, created: str, built_on: str, guide: dict[str, Any] | None = None,
-                   refresh: dict[str, Any] | None = None) -> str:
+                   refresh: dict[str, Any] | None = None, whats_new: dict[str, Any] | None = None) -> str:
     places = place_index(guide)
     report = check_schedule(catalog, schedule, events)
     zone = timezone(schedule["timezone"], "schedule.timezone")
@@ -813,6 +853,7 @@ def build_personal(catalog: dict[str, Any], events: dict[str, Any], schedule: di
             body.append(f'<li>{link(e["url"], e["title_ja"] or e["title"])}（{h(day_label(e["date"]) if e["date"] else "日付未定")}）'
                         f' {h(EVENT_INTENT[e["intent"]])}: {rich(e["note_ja"] or "", places)}</li>')
         body.append("</ul>")
+    body.extend(whats_new_section(whats_new))
     body.append(f'<footer>カタログ確認日は{h(catalog["checked_on"])}、イベント確認日は{h(events["checked_on"])}。'
                 "生成元は data/catalog.json・data/events.json・planning/schedule.json。</footer>")
     meta = (f'<meta name="tags" content="plan, reinvent-2026, aws">\n<meta name="created" content="{h(created)}">\n'
@@ -837,8 +878,9 @@ def build(config: dict[str, Any]) -> tuple[Path, Path]:
     shared_path.write_text(build_shared(events, guide, built_on), encoding="utf-8")
     created = config.get("personal_created") or datetime.now().astimezone().isoformat(timespec="seconds")
     refresh = read_json(REFRESH_STATUS) if REFRESH_STATUS.exists() else None
+    whats_new = read_json(WHATS_NEW) if WHATS_NEW.exists() else None
     personal_path.write_text(build_personal(catalog, events, schedule, config.get("shared_url"), created, built_on, guide,
-                                            refresh), encoding="utf-8")
+                                            refresh, whats_new), encoding="utf-8")
     return shared_path, personal_path
 
 
