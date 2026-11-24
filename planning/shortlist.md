@@ -10,7 +10,7 @@ catalog → shortlist → schedule。
 | B | サーバーレス・API | 実装・性能・費用の比較 |
 | B | アーキテクチャ・コスト | 設計の判断材料 |
 
-一覧: [docs/catalog.md](../docs/catalog.md)。繰り返し回は代替候補。
+一覧: [docs/catalog.md](../docs/catalog.md)。繰り返し回は代替候補。セッション外の発表は [announcements.md](announcements.md)。
 
 ## 問い
 
