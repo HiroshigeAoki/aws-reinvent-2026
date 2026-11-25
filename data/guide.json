@@ -405,7 +405,7 @@
       "id": "t_ses_keynote",
       "category": "セッション・予約",
       "title_ja": "基調講演は早朝から並ぶ",
-      "body_ja": "2026の基調講演はThe Venetianで、11/30(月)19:30〜20:45が開発者向け、12/1(火)8:30〜10:30がCEO、12/2(水)8:30〜10:00がData & AI、15:00〜16:00がパートナー向け、12/3(木)8:30〜10:00がTechnical Innovations。早朝から並ぶ体験談は2025のもの。Expoは火・水10〜18時、木10〜16時。 会場はLevel 2のBallroom Eで、予約は要らない。CEO基調講演は遅くとも1時間半前の到着が勧められている（JTBの事前説明会資料（11/12））。",
+      "body_ja": "2026の基調講演はThe Venetianで、11/30(月)19:30〜20:45が開発者向け、12/1(火)8:30〜10:45がCEO、12/2(水)8:30〜10:00がData & AI、15:00〜16:00がパートナー向け、12/3(木)8:30〜10:00がTechnical Innovations。早朝から並ぶ体験談は2025のもの。Expoは火・水10〜18時、木10〜16時。 会場はLevel 2のBallroom Eで、予約は要らない。CEO基調講演は遅くとも1時間半前の到着が勧められている（JTBの事前説明会資料（11/12））。",
       "year": 2026,
       "sources": [
         "https://aws.amazon.com/events/reinvent/agenda/",
@@ -783,10 +783,11 @@
       "id": "recordings-livestream",
       "category": "セッション・予約",
       "title_ja": "録画と生配信",
-      "body_ja": "基調講演とブレイクアウトは後からオンデマンドで見られる。基調講演などの生配信は無料で、申し込みは後日開く。チョークトークは録画されない前提で、現地優先にする。",
+      "body_ja": "基調講演とブレイクアウトは後からオンデマンドで見られる。基調講演などの生配信は無料で、公式の基調講演ページに配信の登録リンクがある。チョークトークは録画されない前提で、現地優先にする。",
       "year": 2026,
       "sources": [
         "https://aws.amazon.com/events/reinvent/faqs/",
+        "https://aws.amazon.com/events/reinvent/sessions/keynotes/",
         "https://ranthebuilder.cloud/blog/guide-to-aws-re-invent-2025-tips-tricks/"
       ]
     },
@@ -1370,7 +1371,7 @@
     },
     {
       "time": "08:30",
-      "what_ja": "火曜はCEO基調講演8:30〜10:30。水・木も8:30から基調講演（2026）。",
+      "what_ja": "火曜はCEO基調講演8:30〜10:45。水・木も8:30から基調講演（2026）。",
       "year": 2026,
       "source": "https://aws.amazon.com/events/reinvent/agenda/"
     },

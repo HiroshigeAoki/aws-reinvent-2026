@@ -117,11 +117,11 @@
       "category": "keynote",
       "date": "2026-12-01",
       "starts_at": "2026-12-01T08:30:00-08:00",
-      "ends_at": "2026-12-01T10:30:00-08:00",
+      "ends_at": "2026-12-01T10:45:00-08:00",
       "venue": "The Venetian",
       "registration": "none",
       "url": "https://aws.amazon.com/events/reinvent/agenda/",
-      "checked_on": "2026-11-13",
+      "checked_on": "2026-11-26",
       "note_ja": "現地で見る。7時頃から並び、同時通訳の受信機を取る",
       "public_note_ja": "配信あり。予約不要。Venetian Level 2のBallroom E。混むので、遅くとも1時間半前の到着が勧められている。（JTBの事前説明会資料（11/12））",
       "intent": "go"
