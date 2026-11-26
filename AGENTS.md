@@ -1,10 +1,10 @@
 # Working rules
 
-- `AGENTS.local.md` があればローカル手順（全件カタログ等）はそちら。
-- ドキュメントは日本語。私的な旅程は `private/`。
-- セッション追加・変更は公式カタログ準拠。`id` / `year` / `url` / `checked_on` / 公式英題 `title` を保持。`title_ja` は任意の短い補助ラベル。無い項目は null（推測しない）。
-- abstract・字幕・機械要約は `local-data/` のみ。`data/catalog.json` は選抜メタ。`docs/catalog.md` と `sessions/*/README.md` は `render` 生成。
-- `notes/` と `planning/*.md` は手書き。カタログ更新で上書きしない。notes 推敲は `docs/qwen-notes.md`。
-- 時刻は America/Los_Angeles（オフセット付き）。2025 の日程を 2026 にコピーしない。`why_ja` は短く。
-- `python3 scripts/reinvent.py validate` と `python3 -m unittest discover -s tests -v`。`reserved` は実予約後のみ。
-- `data/events.json` は公式・主催者の出典のみ。未確認は null。説明文を転載しない。
+- Local-only procedures (full catalog, Qwen surveys) are in `AGENTS.local.md` when it exists.
+- Docs for people are in Japanese. The private itinerary lives in `private/`.
+- Sessions follow the official catalog: keep `id`, `year`, `url`, `checked_on` and the official English `title`. `title_ja` is an optional short label. Missing values are null; never guess.
+- Abstracts, captions and machine summaries go only in `local-data/`. `data/catalog.json` holds metadata for the picked sessions.
+- `notes/` and `planning/*.md` are hand-written; catalog updates never overwrite them. Polishing notes: `docs/qwen-notes.md`.
+- Times are America/Los_Angeles with an offset. Never copy the 2025 schedule into 2026. Keep `why_ja` short.
+- Commits go straight to master, so run the checks in `.github/workflows/check.yml` before committing. Set `reserved` only after a real booking.
+- `data/events.json` cites only official or organizer sources; unconfirmed values are null; never copy their descriptions.
