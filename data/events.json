@@ -76,7 +76,7 @@
       "checked_on": "2026-11-13",
       "note_ja": "日付は公式ページ上の曜日表記から推定。時刻・会場は未発表。",
       "public_note_ja": "Caesars ForumのSummit 216で12:00から。終了はJTBの事前説明会資料（11/12）が18:00、公式の別ページが17:00としている。",
-      "intent": "maybe"
+      "intent": "skip"
     },
     {
       "id": "expo-welcome-reception",

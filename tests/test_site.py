@@ -204,6 +204,22 @@ class PersonalPageTests(unittest.TestCase):
         self.assertIn('<span class="badge b-meal">食事</span> 昼食', html)
         self.assertIn('data-l="状態">目安</td>', html)
 
+    def test_booked_shared_meal_reads_booked_on_both_pages(self):
+        meal = {"kind": "meal", "shared": True, "booked": True, "title_ja": "夕食：Mon Ami Gabi",
+                "starts_at": "2026-11-29T19:00:00-08:00", "ends_at": "2026-11-29T20:15:00-08:00",
+                "venue": "Paris Las Vegas", "note_ja": "予約番号 123", "public_note_ja": "Oの前に"}
+        merged = merge_guides(guide(), {"checked_on": "2026-10-07", "plans": [meal]})
+        shared = build_shared(events(), merged, "2026-10-07")
+        self.assertIn("夕食：Mon Ami Gabi", shared)
+        self.assertIn("「食事」の行は", shared)
+        self.assertIn(">予約済み</td>", shared)
+        self.assertNotIn("チケット要", shared)
+        self.assertNotIn("予約番号", shared)
+        personal = build_personal(catalog(session()), events(), schedule(item("A101", "reserved")),
+                                  None, "2026-10-07T14:00:00+09:00", "2026-10-07", merged)
+        self.assertIn('data-l="状態">予約済み</td>', personal)
+        self.assertIn("予約番号 123", personal)
+
     def test_travel_plans_get_their_own_badge(self):
         trip = {"kind": "travel", "title_ja": "ラスベガス着", "starts_at": "2026-11-28T16:25:00-08:00", "venue": "LAS"}
         merged = merge_guides(guide(), {"checked_on": "2026-10-07", "plans": [trip]})

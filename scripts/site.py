@@ -274,6 +274,7 @@ def merge_guides(public: Any, private: Any) -> dict[str, Any]:
         merged["stay"] = private["stay"]
     # Personal plans (invitations, free time) live only in the overlay. build_shared shows only the
     # plans flagged "shared": true (e.g. shows booked with travel companions), and only their public_note_ja.
+    # "booked": true marks a reservation made (meals); its status reads 予約済み on both pages.
     merged["plans"] = list(private.get("plans", []))
     return merged
 
@@ -555,6 +556,8 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
     zone = timezone(events["timezone"], "timezone")
     year = 2026
     places = place_index(guide)
+    kinds = {p.get("kind") for p in guide.get("plans", []) if p.get("shared") is True}
+    shared_kinds = "".join(f"「{label}」" for kind, (_, label, _) in PLAN_KINDS.items() if kind in kinds)
     nav = "".join(f'<a href="#{a}">{t}</a>' for a, t in
                   (("events", "日別イベント"), ("day", "1日の流れ"), ("map", "会場マップ"), ("move", "移動"), ("tips", "Tips"), ("links", "リンク")))
     body = [
@@ -565,8 +568,8 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
         '過去年の情報には年を付けました。2026年は変わることがあるので、最終確認は公式ページと公式アプリで行ってください。</div>',
         '<h2 id="events">日別イベント</h2>',
         f'<p class="mut">確認日は{h(events["checked_on"])}。セッション以外の全体イベントです。'
-        + ('種類が「ショー」「観光」の行は、同行メンバーで行くことが決まっているものです（公式イベントではありません）。'
-           if any(p.get("shared") is True for p in guide.get("plans", [])) else "") + '</p>',
+        + (f'種類が{shared_kinds}の行は、同行メンバーで行くことが決まっているものです（公式イベントではありません）。'
+           if shared_kinds else "") + '</p>',
     ]
     by_day: dict[str | None, list[dict[str, Any]]] = {}
     for entry in events["events"]:
@@ -577,7 +580,8 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
             by_day.setdefault(start.astimezone(zone).date().isoformat(), []).append(
                 {"id": plan["title_ja"], "title": None, "title_ja": plan["title_ja"], "url": plan.get("url"),
                  "starts_at": plan["starts_at"], "ends_at": plan.get("ends_at"), "venue": plan.get("venue"),
-                 "public_note_ja": plan.get("public_note_ja"), "plan": PLAN_KINDS.get(plan.get("kind"), PLAN_KINDS[None])[1]})
+                 "public_note_ja": plan.get("public_note_ja"), "plan": PLAN_KINDS.get(plan.get("kind"), PLAN_KINDS[None])[1],
+                 "registration": "予約済み" if plan.get("booked") is True else "チケット要"})
     days = sorted(by_day, key=lambda d: d or "9999")
     body.append('<nav class="days">' + "".join(
         f'<a href="#d-{h(day or "tbd")}">{h(day_label(day).replace("（", " ").replace("）", "") if day else "日付未定")}</a>' for day in days) + "</nav>")
@@ -594,7 +598,7 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
             if entry["title_ja"] and entry["title"]:
                 title += f'<br><span class="en">{h(entry["title"])}</span>'
             kind = entry["plan"] if "plan" in entry else EVENT_CATEGORIES[entry["category"]]
-            registration = "チケット要" if "plan" in entry else EVENT_REGISTRATION[entry["registration"]]
+            registration = entry["registration"] if "plan" in entry else EVENT_REGISTRATION[entry["registration"]]
             body.append(
                 f'<tr><td class="tm">{h(clock(start, end, zone))}</td><td>{title}</td>'
                 f'<td>{h(kind)}</td><td>{rich(entry["venue"] or "未確認", places)}</td>'
@@ -813,6 +817,7 @@ def build_personal(catalog: dict[str, Any], events: dict[str, Any], schedule: di
         end = parse_time(plan.get("ends_at"), "ends_at")
         title = link(plan["url"], plan["title_ja"]) if is_text(plan.get("url")) else h(plan["title_ja"])
         css, label, state = PLAN_KINDS.get(plan.get("kind"), PLAN_KINDS[None])
+        state = "予約済み" if plan.get("booked") is True else state
         badge = f'<span class="badge {css}">{label}</span>'
         rows.append((start, f'<tr><td class="tm">{h(clock(start, end, zone))}</td>'
                             f'<td>{badge} {title}'
