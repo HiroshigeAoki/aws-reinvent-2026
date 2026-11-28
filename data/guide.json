@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-13",
+  "checked_on": "2026-11-29",
   "venues": [
     {
       "id": "encore",
@@ -111,7 +111,7 @@
     {
       "id": "replay_shuttle",
       "title_ja": "re:Playへのシャトル",
-      "body_ja": "2026のre:Playは12/3(木)18:30〜22:30、Allegiant Stadium。re:Invent提携ホテルから無料シャトルが出る。路線と時刻は未公表。",
+      "body_ja": "2026のre:Playは12/3(木)18:30〜22:30、Allegiant Stadium。re:Invent提携ホテルから無料シャトルが出る。re:Playのシャトルは18:15〜23:00（公式アジェンダ）。最新の時刻と乗り場はAWS Eventsアプリか会場の掲示で確認する。",
       "year": 2026,
       "source": "https://aws.amazon.com/events/reinvent/agenda/"
     },

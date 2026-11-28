@@ -329,9 +329,9 @@
       "venue": "Allegiant Stadium",
       "registration": "none",
       "url": "https://aws.amazon.com/events/reinvent/agenda/",
-      "checked_on": "2026-11-13",
+      "checked_on": "2026-11-29",
       "note_ja": "各ホテルから無料シャトル",
-      "public_note_ja": "事前登録は不要。バッジが要る（パスポートは不要）。入場に時間がかかるので荷物は部屋に置く。シャトルの時刻と乗り場はアプリで確認（JTBの事前説明会資料（11/12））。",
+      "public_note_ja": "事前登録は不要。バッジが要る（パスポートは不要）。入場に時間がかかるので荷物は部屋に置く。シャトルの時刻と乗り場はアプリで確認（JTBの事前説明会資料（11/12））。re:Playのシャトルは18:15〜23:00（公式アジェンダ）。",
       "intent": "go"
     },
     {
