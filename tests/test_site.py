@@ -1,9 +1,12 @@
 """Checks that the shared page stays free of personal plans."""
 
+from pathlib import Path
+import tempfile
 import unittest
 
 from scripts.reinvent import ValidationError, check_schedule
-from scripts.site import build_personal, build_shared, build_whats_new, meters, merge_guides, validate_guide
+from scripts.site import (build_personal, build_shared, build_whats_new, load_aws_icons, meters, merge_guides,
+                          pick_icon, validate_guide)
 from tests.test_reinvent import catalog, item, schedule, session
 
 
@@ -382,6 +385,105 @@ class WhatsNewPageTest(unittest.TestCase):
         html = build_whats_new(wn_items(), wn_digest(), "2026-12-02 07:00 JST", since="2026-11-17")
         self.assertIn("script-src 'none'", html)
         self.assertNotIn("<script", html)
+
+
+SVG = ('<?xml version="1.0" encoding="UTF-8"?>\n<svg width="80px" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">\n'
+       '    <title>Icon-Architecture/64/{name}</title>\n    <g id="x" fill="#ED7100"><rect width="80" height="80"></rect></g>\n</svg>')
+
+
+def icon_dir(tmp: str) -> Path:
+    """A miniature AWS Architecture Icons package."""
+    root = Path(tmp)
+    files = ["Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-EC2_64.svg",
+             "Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_Amazon-Inspector_64.svg",
+             "Architecture-Service-Icons_07312026/Arch_Databases/64/Arch_Amazon-Aurora_64.svg",
+             "Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg",
+             "Architecture-Service-Icons_07312026/Arch_Artificial-Intelligence/64/Arch_Amazon-SageMaker_64.svg",
+             "Architecture-Service-Icons_07312026/Arch_Media-Services/64/Arch_AWS-Elemental-Appliances-&-Software_64.svg",
+             "Architecture-Service-Icons_07312026/Arch_Compute/32/Arch_Amazon-EC2_32.svg",
+             "Category-Icons_07312026/Arch-Category_64/Arch-Category_Security-Identity_64.svg",
+             "__MACOSX/Architecture-Service-Icons_07312026/Arch_Compute/64/._Arch_Amazon-EC2_64.svg"]
+    for rel in files:
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(SVG.format(name=path.stem), encoding="utf-8")
+    return root
+
+
+def tagged(title: str, *tags: str) -> dict:
+    return {"title": title, "tags": [f"whats-new-v2#general-products#{t}" if "#" not in t else t for t in tags]}
+
+
+class WhatsNewIconTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.icons = load_aws_icons(icon_dir(tmp.name))
+
+    def test_loads_64px_service_and_category_icons_only(self):
+        self.assertEqual(sorted(self.icons), ["amazon-aurora", "amazon-ec2", "amazon-inspector", "amazon-sagemaker",
+                                              "amazon-simple-storage-service", "aws-elemental-appliances---software",
+                                              "cat-security-identity"])
+
+    def test_picks_the_service_named_first_in_the_title(self):
+        item = tagged("Amazon Inspector now scans EC2 AMIs", "amazon-ec2", "amazon-inspector")
+        self.assertEqual(pick_icon(item, self.icons), "amazon-inspector")
+        item = tagged("EC2 AMIs can now be scanned through Amazon Inspector", "amazon-ec2", "amazon-inspector")
+        self.assertEqual(pick_icon(item, self.icons), "amazon-ec2")
+
+    def test_resolves_short_tag_names_and_sub_services(self):
+        self.assertEqual(pick_icon(tagged("S3 adds a thing", "amazon-s3"), self.icons), "amazon-simple-storage-service")
+        self.assertEqual(pick_icon(tagged("HyperPod adds a thing", "amazon-sagemaker-hyperpod"), self.icons),
+                         "amazon-sagemaker")
+
+    def test_falls_back_to_the_category_then_to_none(self):
+        item = tagged("A partner thing", "whats-new-v2#marketing-marchitecture#security-identity-and-compliance")
+        self.assertEqual(pick_icon(item, self.icons), "cat-security-identity")
+        self.assertIsNone(pick_icon(tagged("Something new", "aws-unknown-thing"), self.icons))
+        self.assertIsNone(pick_icon({"title": "No tags"}, self.icons))
+
+    def test_reads_product_tags_from_the_global_namespace(self):
+        item = tagged("Lambda adds a thing", "GLOBAL#aws-aws-products-and-services#amazon-inspector")
+        self.assertEqual(pick_icon(item, self.icons), "amazon-inspector")
+
+    def test_untagged_items_use_the_service_named_in_the_title(self):
+        self.assertEqual(pick_icon({"title": "New Amazon SageMaker and Amazon EC2 features"}, self.icons), "amazon-sagemaker")
+        self.assertIsNone(pick_icon({"title": "Amazon Polly adds voices"}, self.icons))
+
+    def test_partner_news_uses_the_marketplace_icon(self):
+        icons = dict(self.icons, **{"aws-marketplace_light": self.icons["amazon-ec2"]})
+        item = tagged("Partner thing", "whats-new-v2#marketing-marchitecture#partner-network")
+        self.assertEqual(pick_icon(item, icons), "aws-marketplace_light")
+
+    def test_page_embeds_each_used_icon_once_as_a_data_url(self):
+        items = wn_items() + [{"title": "Amazon Aurora adds a second thing", "url": WN + "aurora2/",
+                               "posted": "2026-12-01T19:00:00Z"}]
+        items[0]["tags"] = ["whats-new-v2#general-products#amazon-aurora"]
+        html = build_whats_new(items, None, "2026-12-02 07:00 JST", since="2026-11-17", icons=self.icons)
+        self.assertEqual(html.count(".i-amazon-aurora{background-image:url(\"data:image/svg+xml,"), 1)
+        self.assertEqual(html.count('class="ic i-amazon-aurora" role="img" aria-label="Amazon Aurora"'), 2)
+        self.assertEqual(html.count('class="ic i-amazon-ec2"'), 1)  # untagged: named in the title
+        self.assertIn('<span class="ic" aria-hidden="true"></span>', html)  # no WAF icon in the package
+        css = html[html.index(".i-amazon-aurora{"):]
+        css = css[:css.index("}")]
+        for raw in ("#", "<", ">", "<title>", "<?xml"):
+            self.assertNotIn(raw, css.split(",", 1)[1])
+        self.assertIn("%23ED7100", css)
+
+    def test_rows_name_the_service_under_the_title(self):
+        items = wn_items()
+        items[0]["tags"] = ["whats-new-v2#general-products#amazon-aurora"]
+        html = build_whats_new(items, None, "2026-12-02 07:00 JST", since="2026-11-17", icons=self.icons)
+        row = html[html.index('aria-label="Amazon Aurora"'):]
+        row = row[:row.index("</li>")]
+        self.assertLess(row.index("Amazon Aurora adds hybrid search"), row.index("Amazon Aurora</span>"))
+
+    def test_category_icons_carry_no_service_name(self):
+        items = [{"title": "A partner thing", "url": WN + "p/", "posted": "2026-12-01T17:00:00Z",
+                  "tags": ["whats-new-v2#marketing-marchitecture#security-identity-and-compliance"]}]
+        html = build_whats_new(items, None, "2026-12-02 07:00 JST", since="2026-11-17", icons=self.icons)
+        self.assertIn('aria-label="Security Identity"', html)
+        self.assertNotIn("Security Identity</span>", html)
 
 
 if __name__ == "__main__":

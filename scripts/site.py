@@ -14,7 +14,7 @@ import shutil
 import subprocess
 import sys
 from typing import Any
-from urllib.parse import quote_plus, urlparse
+from urllib.parse import quote, quote_plus, urlparse
 
 if __package__:
     from .reinvent import (
@@ -39,6 +39,8 @@ REFRESH_STATUS = ROOT / "local-data" / "refresh" / "latest.json"
 # AWS What's New items with each project main's adoption verdict (private/whats-new-tools/digest.py).
 WHATS_NEW = ROOT / "local-data" / "whats-new" / "digest.json"
 WHATS_NEW_ITEMS = ROOT / "local-data" / "whats-new" / "items.jsonl"
+# AWS Architecture Icons package, unzipped (https://aws.amazon.com/architecture/icons/). AWS assets: never committed.
+AWS_ICONS = ROOT / "local-data" / "aws-icons" / "src"
 # Daily refresh outcome -> label on the personal page; "error"/"skipped" get the review badge.
 REFRESH_OUTCOMES = {"unchanged": "変化なし", "changed": "更新あり", "skipped": "スキップ", "error": "失敗"}
 # Private plan kind -> (badge class, badge label, status column).
@@ -88,7 +90,11 @@ ol.prep>li.all::before{background:var(--ok);border-color:var(--ok)}
 ol.prep>li:target{background:var(--card);border-radius:0 8px 8px 0}
 .prep-when{font-size:.82rem;color:var(--mut);font-variant-numeric:tabular-nums}
 .prep-count{float:right;font-size:.82rem;color:var(--mut);font-variant-numeric:tabular-nums}
-ul.wn{margin:4px 0 12px;padding-left:1.1em}ul.wn li{margin:3px 0}li{overflow-wrap:anywhere}
+ul.wn{margin:4px 0 12px;padding:0;list-style:none}li{overflow-wrap:anywhere}
+ul.wn>li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);line-height:1.5}
+ul.wn>li>div{min-width:0;flex:1}
+.ic{flex:0 0 32px;width:32px;height:32px;border-radius:6px;background-color:var(--chip);background-size:contain;background-repeat:no-repeat;margin-top:2px}
+.wm{font-size:.8rem;color:var(--mut)}
 ul.todo{list-style:none;margin:4px 0 0;padding:0;font-size:.92rem}
 ul.todo li{padding-left:1.5em;text-indent:-1.5em}
 ul.todo li::before{content:"\\2610";display:inline-block;width:1.5em;text-indent:0;color:var(--acc2)}
@@ -320,7 +326,8 @@ def stackable(html: str) -> str:
                 nil = EMPTY_CELL.fullmatch(content) is not None
                 classes = re.search(r'class="([^"]*)"', tag)
                 names = ((classes.group(1) + " ") if classes else "") + ("nil" if nil else "")
-                cells[1 + 2 * i] = f'<td{f' class="{names.strip()}"' if names.strip() else ""} data-l="{h(head)}">'
+                attr = f' class="{names.strip()}"' if names.strip() else ""
+                cells[1 + 2 * i] = f'<td{attr} data-l="{h(head)}">'
             out.append("".join(cells))
         return '<table class="stack"><tr class="hd">' + out[1] + "</tr>" + "".join("<tr>" + row for row in out[2:]) + "</table>"
     return TABLE.sub(convert, html)
@@ -461,9 +468,10 @@ def venue_map(guide: dict[str, Any]) -> str:
         anchor, tx = ("end", x - 10) if west else ("start", x + 10)
         ty = y + 4 + venue.get("label_dy", 0)
         tone = f' class="c-{venue["color"]}"' if venue.get("color") in VENUE_COLORS else ""
+        stay = '<tspan class="stay"> 宿泊先</tspan>' if venue["id"] == stay_id else ""
         parts.append(f'<a{tone} href="{h(maps_url(venue))}" target="_blank" rel="noopener">'
                      f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7"/>'
-                     f'<text class="venue" x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}">{h(venue["name"])}{'<tspan class="stay"> 宿泊先</tspan>' if venue["id"] == stay_id else ""}</text></a>')
+                     f'<text class="venue" x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}">{h(venue["name"])}{stay}</text></a>')
     hub = by_id.get(stay_id) or by_id.get((guide.get("map_board") or {}).get("to"))
     if hub:
         others = sorted((v for v in venues if v is not hub), key=lambda v: -v["lat"])
@@ -634,7 +642,8 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
     if guide.get("venues"):
         body.append('<div class="scroll"><table><tr><th>会場</th><th>主な用途</th><th>年</th></tr>')
         for venue in guide["venues"]:
-            body.append(f'<tr><td>{rich(venue["name"], places)}{' <span class="badge b-stay">宿泊先</span>' if venue["id"] == (guide.get("stay") or {}).get("venue") else ""}<br><span class="src">{link(venue["source"], "出典")}</span></td>'
+            stay_badge = ' <span class="badge b-stay">宿泊先</span>' if venue["id"] == (guide.get("stay") or {}).get("venue") else ""
+            body.append(f'<tr><td>{rich(venue["name"], places)}{stay_badge}<br><span class="src">{link(venue["source"], "出典")}</span></td>'
                         f'<td>{rich(venue["role_ja"], places)}</td><td>{year_badge(venue.get("year"), year, venue.get("source"))}</td></tr>')
         body.append("</table></div>")
     body.append('<h2 id="move">移動</h2>')
@@ -788,8 +797,86 @@ def verdict_ja(verdict: Any) -> str:
     return next((ja for prefix, ja in VERDICT_JA if text.lower().startswith(prefix)), text[:12] or "—")
 
 
+# What's New product tags whose icon is named differently.
+ICON_ALIASES = {
+    "amazon-s3": "amazon-simple-storage-service", "amazon-eks": "amazon-elastic-kubernetes-service",
+    "amazon-ecr": "amazon-elastic-container-registry", "amazon-msk": "amazon-managed-streaming-for-apache-kafka",
+    "amazon-vpc": "amazon-virtual-private-cloud", "amazon-elastic-load-balancing": "elastic-load-balancing",
+    "amazon-elasticsearch-service": "amazon-opensearch-service", "amazon-ivs": "amazon-interactive-video-service",
+    "amazon-omics": "aws-healthomics", "amazon-quicksuite0": "amazon-quick", "aws-iam": "aws-identity-and-access-management",
+    "aws-outposts": "aws-outposts-family", "aws-vpn": "aws-site-to-site-vpn", "aws-health": "aws-health-dashboard",
+    "aws-marketplace": "aws-marketplace_light", "cost-usage-reports": "aws-cost-and-usage-report",
+}
+# What's New marketing categories -> icon key, for items without a product icon.
+ICON_CATEGORIES = {
+    "analytics": "cat-analytics", "application-services": "cat-application-integration",
+    "artificial-intelligence": "cat-artificial-intelligence", "business-productivity": "cat-business-applications",
+    "compute": "cat-compute", "contact-center": "cat-customer-experience", "containers": "cat-containers",
+    "cost-management": "cat-cloud-financial-management", "databases": "cat-databases",
+    "desktop-and-app-streaming": "cat-end-user-computing", "developer-tools": "cat-developer-tools",
+    "front-end-web-mobile": "cat-front-end-web-mobile", "game-tech": "cat-games",
+    "internet-of-things": "cat-internet-of-things", "management-and-governance": "cat-management-tools",
+    "media-services": "cat-media-services", "migration": "cat-migration-modernization",
+    "networking": "cat-networking-content-delivery", "networking-and-content-delivery": "cat-networking-content-delivery",
+    "quantum-technologies": "cat-quantum-technologies", "security-identity-and-compliance": "cat-security-identity",
+    "serverless": "cat-serverless", "storage": "cat-storage",
+    "partner-network": "aws-marketplace_light", "aws-marketplace-and-partners": "aws-marketplace_light",
+}
+PRODUCT_TAG = re.compile(r"#(general-products|aws-aws-products-and-services|aws-product-categories-products)#")
+
+
+def load_aws_icons(root: Path) -> dict[str, Path]:
+    """64px service icons keyed by lower-case name (also a CSS class), and category icons keyed "cat-<name>"."""
+    icons = {re.sub(r"[^a-z0-9_-]", "-", f.name[len("Arch_"):-len("_64.svg")].lower()): f
+             for f in root.glob("Architecture-Service-Icons_*/*/64/Arch_*_64.svg")}
+    icons.update({"cat-" + f.name[len("Arch-Category_"):-len("_64.svg")].lower(): f
+                  for f in root.glob("Category-Icons_*/Arch-Category_64/Arch-Category_*_64.svg")})
+    return icons
+
+
+def pick_icon(item: dict[str, Any], icons: dict[str, Path]) -> str | None:
+    """Icon of the tagged product named first in the title, else the first tagged product, else a service the
+    title names, else the item's category."""
+    tags = [t for t in item.get("tags") or [] if is_text(t)]
+    title = (item.get("title") or "").lower()
+
+    def named_at(words: str, fallback: int) -> int:
+        hit = re.search(rf"\b{re.escape(words)}\b", title)
+        return hit.start() if hit else fallback
+
+    found = []
+    for order, slug in enumerate(t.rsplit("#", 1)[-1] for t in tags if PRODUCT_TAG.search(t)):
+        parts = ICON_ALIASES.get(slug, slug).split("-")
+        key = next(("-".join(parts[:n]) for n in range(len(parts), 1, -1) if "-".join(parts[:n]) in icons), None)
+        if key:
+            found.append((named_at(re.sub(r"^(amazon|aws)-", "", slug).replace("-", " "), len(title) + order), key))
+    if not found:
+        found = [(at, -len(key), key) for key, path in icons.items()
+                 if not key.startswith("cat-") and not key.endswith("_dark")
+                 for at in [named_at(icon_label(path).lower(), -1)] if at >= 0]
+    if found:
+        return min(found)[-1]
+    for t in tags:
+        if "#marketing-marchitecture#" in t and ICON_CATEGORIES.get(t.rsplit("#", 1)[-1]) in icons:
+            return ICON_CATEGORIES[t.rsplit("#", 1)[-1]]
+    return None
+
+
+def icon_label(path: Path) -> str:
+    name = re.sub(r"^Arch(-Category)?_|(_Light|_Dark)?_64$", "", path.stem)
+    return name.replace("-", " ")
+
+
+def icon_css(key: str, path: Path) -> str:
+    svg = path.read_text(encoding="utf-8")
+    svg = re.sub(r"<\?xml[^>]*\?>|<title>.*?</title>|\sid=\"[^\"]*\"", "", svg, flags=re.S)
+    svg = re.sub(r">\s+<", "><", svg).strip().replace('"', "'")
+    data = quote(svg, safe=" =:/;,.-_'")
+    return f'.i-{key}{{background-image:url("data:image/svg+xml,{data}")}}'
+
+
 def build_whats_new(items: list[dict[str, Any]], digest: dict[str, Any] | None, built_on: str,
-                    since: str = WHATS_NEW_SINCE) -> str:
+                    since: str = WHATS_NEW_SINCE, icons: dict[str, Path] | None = None) -> str:
     """Every AWS What's New item since `since`, by Las Vegas day (newest first), with project verdicts."""
     zone = timezone("America/Los_Angeles", "timezone")
     reviews = {d["url"]: d.get("reviews") or [] for d in (digest or {}).get("items") or [] if is_text(d.get("url"))}
@@ -819,10 +906,20 @@ def build_whats_new(items: list[dict[str, Any]], digest: dict[str, Any] | None, 
             rows.append((posted, item))
     rows.sort(key=lambda r: r[0], reverse=True)
 
-    def line(posted: datetime, item: dict[str, Any], with_reason: bool = False) -> str:
+    used: dict[str, Path] = {}
+
+    def line(when: str, item: dict[str, Any], with_reason: bool = False) -> str:
         title = link(item["url"], item["title"]) if is_text(item.get("url")) else h(item["title"])
-        return (f'<li><span class="tm mut">{h(posted.strftime("%H:%M"))}</span> {title}'
-                f'{chips(item.get("url", ""), with_reason)}</li>')
+        key = pick_icon(item, icons or {})
+        if key:
+            used[key] = (icons or {})[key]
+            label = icon_label(used[key])
+            icon = f'<span class="ic i-{h(key)}" role="img" aria-label="{h(label)}"></span>'
+            service = "" if key.startswith("cat-") else f' · <span>{h(label)}</span>'
+        else:
+            icon, service = '<span class="ic" aria-hidden="true"></span>', ""
+        return (f'<li>{icon}<div>{title}<div class="wm"><span class="tm">{h(when)}</span>{service}'
+                f'{chips(item.get("url", ""), with_reason)}</div></div></li>')
 
     acts = [(p, i) for p, i in rows if any(verdict_ja(r.get("verdict")) in {"採用", "試す", "対応済み"}
                                           for r in reviews.get(i.get("url", ""), []))]
@@ -839,13 +936,12 @@ def build_whats_new(items: list[dict[str, Any]], digest: dict[str, Any] | None, 
     body.append('<nav class="days">' + "".join(
         f'<a href="#d-{h(day)}">{h(day_label(day))}</a>' for day in days) + "</nav>")
     if acts:
-        body.append("<h2>プロジェクトで採用・試すもの</h2><ul>"
-                    + "".join(f'<li><span class="tm mut">{h(day_label(p.date().isoformat()))}</span> '
-                              f'{link(i["url"], i["title"])}{chips(i["url"], True)}</li>' for p, i in acts) + "</ul>")
+        body.append('<h2>プロジェクトで採用・試すもの</h2><ul class="wn">'
+                    + "".join(line(day_label(p.date().isoformat()), i, True) for p, i in acts) + "</ul>")
     body.append("<h2>日別</h2>")
     for day, entries in days.items():
-        main = [line(p, i) for p, i in entries if not ROUTINE_NEWS.search(i["title"])]
-        routine = [line(p, i) for p, i in entries if ROUTINE_NEWS.search(i["title"])]
+        main = [line(p.strftime("%H:%M"), i) for p, i in entries if not ROUTINE_NEWS.search(i["title"])]
+        routine = [line(p.strftime("%H:%M"), i) for p, i in entries if ROUTINE_NEWS.search(i["title"])]
         body.append(f'<h3 id="d-{h(day)}">{h(day_label(day))} <span class="mut">{len(entries)}件</span></h3>')
         if main:
             body.append('<ul class="wn">' + "".join(main) + "</ul>")
@@ -855,6 +951,8 @@ def build_whats_new(items: list[dict[str, Any]], digest: dict[str, Any] | None, 
     body.append('<footer>出典は <a href="https://aws.amazon.com/new/" rel="noopener">AWS What\'s New</a>。'
                 "タイトルは公式のまま載せています。</footer>")
     meta = '<meta name="summary" content="re:Invent 2026前後のAWS新機能発表の日別一覧と、各プロジェクトの採用判断">\n'
+    if used:
+        meta += "<style>" + "\n".join(icon_css(k, v) for k, v in sorted(used.items())) + "</style>\n"
     return page("AWS What's New（re:Invent 2026）", meta, "\n".join(body))
 
 
@@ -973,7 +1071,8 @@ def build(config: dict[str, Any]) -> tuple[Path, Path]:
                                             refresh, whats_new), encoding="utf-8")
     if WHATS_NEW_ITEMS.exists():
         items = [json.loads(line) for line in WHATS_NEW_ITEMS.read_text(encoding="utf-8").splitlines() if line.strip()]
-        (OUT_DIR / "whats-new.html").write_text(build_whats_new(items, whats_new, built_on), encoding="utf-8")
+        (OUT_DIR / "whats-new.html").write_text(build_whats_new(items, whats_new, built_on, icons=load_aws_icons(AWS_ICONS)),
+                                                encoding="utf-8")
     return shared_path, personal_path
 
 
