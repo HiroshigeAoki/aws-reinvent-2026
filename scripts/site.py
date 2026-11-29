@@ -38,6 +38,7 @@ PRIVATE_GUIDE = ROOT / "private" / "guide-private.json"
 REFRESH_STATUS = ROOT / "local-data" / "refresh" / "latest.json"
 # AWS What's New items with each project main's adoption verdict (private/whats-new-tools/digest.py).
 WHATS_NEW = ROOT / "local-data" / "whats-new" / "digest.json"
+WHATS_NEW_ITEMS = ROOT / "local-data" / "whats-new" / "items.jsonl"
 # Daily refresh outcome -> label on the personal page; "error"/"skipped" get the review badge.
 REFRESH_OUTCOMES = {"unchanged": "変化なし", "changed": "更新あり", "skipped": "スキップ", "error": "失敗"}
 # Private plan kind -> (badge class, badge label, status column).
@@ -87,6 +88,7 @@ ol.prep>li.all::before{background:var(--ok);border-color:var(--ok)}
 ol.prep>li:target{background:var(--card);border-radius:0 8px 8px 0}
 .prep-when{font-size:.82rem;color:var(--mut);font-variant-numeric:tabular-nums}
 .prep-count{float:right;font-size:.82rem;color:var(--mut);font-variant-numeric:tabular-nums}
+ul.wn{margin:4px 0 12px;padding-left:1.1em}ul.wn li{margin:3px 0}
 ul.todo{list-style:none;margin:4px 0 0;padding:0;font-size:.92rem}
 ul.todo li{padding-left:1.5em;text-indent:-1.5em}
 ul.todo li::before{content:"\\2610";display:inline-block;width:1.5em;text-indent:0;color:var(--acc2)}
@@ -773,6 +775,81 @@ def whats_new_section(digest: dict[str, Any] | None) -> list[str]:
     return body
 
 
+# Region launches, new instance types and minor versions: folded under each day on the What's New page.
+ROUTINE_NEWS = re.compile(r"now (generally )?available in (the )?|expands? (to|availability)|"
+                          r"in (additional|more) (AWS )?Regions?|Region expansion|minor version|"
+                          r"instances? (are|is) now available|(Announcing|Introducing) .* instances|instance types?", re.I)
+VERDICT_JA = (("adopt", "採用"), ("try", "試す"), ("already", "対応済み"), ("skip", "見送り"))
+WHATS_NEW_SINCE = "2026-11-17"  # pre:Invent ramp-up
+
+
+def verdict_ja(verdict: Any) -> str:
+    text = str(verdict or "").strip()
+    return next((ja for prefix, ja in VERDICT_JA if text.lower().startswith(prefix)), text[:12] or "—")
+
+
+def build_whats_new(items: list[dict[str, Any]], digest: dict[str, Any] | None, built_on: str,
+                    since: str = WHATS_NEW_SINCE) -> str:
+    """Every AWS What's New item since `since`, by Las Vegas day (newest first), with project verdicts."""
+    zone = timezone("America/Los_Angeles", "timezone")
+    reviews = {d["url"]: d.get("reviews") or [] for d in (digest or {}).get("items") or [] if is_text(d.get("url"))}
+
+    def chips(url: str, with_reason: bool = False) -> str:
+        out = []
+        for r in reviews.get(url, []):
+            ja = verdict_ja(r.get("verdict"))
+            css = "badge b-ok" if ja in {"採用", "試す", "対応済み"} else "badge mut"
+            out.append(f'<span class="{css}">{h(r.get("project", ""))} {h(ja)}</span>'
+                       + (f' <span class="mut">{h(r.get("reason", ""))}</span>' if with_reason else ""))
+        return (("<br>" if with_reason else " ") + ("<br>" if with_reason else " ").join(out)) if out else ""
+
+    rows = []
+    for item in items:
+        if not (is_text(item.get("title")) and is_text(item.get("posted"))):
+            continue
+        posted = datetime.fromisoformat(item["posted"].replace("Z", "+00:00")).astimezone(zone)
+        if posted.date().isoformat() >= since:
+            rows.append((posted, item))
+    rows.sort(key=lambda r: r[0], reverse=True)
+
+    def line(posted: datetime, item: dict[str, Any], with_reason: bool = False) -> str:
+        title = link(item["url"], item["title"]) if is_text(item.get("url")) else h(item["title"])
+        return (f'<li><span class="tm mut">{h(posted.strftime("%H:%M"))}</span> {title}'
+                f'{chips(item.get("url", ""), with_reason)}</li>')
+
+    acts = [(p, i) for p, i in rows if any(verdict_ja(r.get("verdict")) in {"採用", "試す", "対応済み"}
+                                          for r in reviews.get(i.get("url", ""), []))]
+    days: dict[str, list[tuple[datetime, dict[str, Any]]]] = {}
+    for posted, item in rows:
+        days.setdefault(posted.date().isoformat(), []).append((posted, item))
+    body = [
+        "<h1>AWS What's New（re:Invent 2026）</h1>",
+        f'<p class="lead">AWSの新機能発表を、ラスベガス時間の日付ごとに新しい順で並べています。'
+        f'{h(day_label(since))}以降の{len(rows)}件。最終更新は{h(built_on)}。タイトルを押すと公式ページが開きます。</p>',
+        '<p class="mut">関係しそうな発表は各プロジェクトのmainが採用を判断し、その結果を発表の横に付けています。'
+        'リージョン追加・新しいインスタンス・マイナーバージョンは日ごとに畳んでいます。</p>',
+    ]
+    if acts:
+        body.append("<h2>プロジェクトで採用・試すもの</h2><ul>"
+                    + "".join(f'<li><span class="tm mut">{h(day_label(p.date().isoformat()))}</span> '
+                              f'{link(i["url"], i["title"])}{chips(i["url"], True)}</li>' for p, i in acts) + "</ul>")
+    body.append('<h2>日別</h2><nav class="days">' + "".join(
+        f'<a href="#d-{h(day)}">{h(day_label(day))}</a>' for day in days) + "</nav>")
+    for day, entries in days.items():
+        main = [line(p, i) for p, i in entries if not ROUTINE_NEWS.search(i["title"])]
+        routine = [line(p, i) for p, i in entries if ROUTINE_NEWS.search(i["title"])]
+        body.append(f'<h3 id="d-{h(day)}">{h(day_label(day))} <span class="mut">{len(entries)}件</span></h3>')
+        if main:
+            body.append('<ul class="wn">' + "".join(main) + "</ul>")
+        if routine:
+            body.append(f'<details class="more"><summary>リージョン・インスタンスの追加（{len(routine)}件）</summary>'
+                        f'<ul class="wn">' + "".join(routine) + "</ul></details>")
+    body.append('<footer>出典は <a href="https://aws.amazon.com/new/" rel="noopener">AWS What\'s New</a>。'
+                "タイトルは公式のまま載せています。</footer>")
+    meta = '<meta name="summary" content="re:Invent 2026前後のAWS新機能発表の日別一覧と、各プロジェクトの採用判断">\n'
+    return page("AWS What's New（re:Invent 2026）", meta, "\n".join(body))
+
+
 def build_personal(catalog: dict[str, Any], events: dict[str, Any], schedule: dict[str, Any],
                    shared_url: str | None, created: str, built_on: str, guide: dict[str, Any] | None = None,
                    refresh: dict[str, Any] | None = None, whats_new: dict[str, Any] | None = None) -> str:
@@ -886,6 +963,9 @@ def build(config: dict[str, Any]) -> tuple[Path, Path]:
     whats_new = read_json(WHATS_NEW) if WHATS_NEW.exists() else None
     personal_path.write_text(build_personal(catalog, events, schedule, config.get("shared_url"), created, built_on, guide,
                                             refresh, whats_new), encoding="utf-8")
+    if WHATS_NEW_ITEMS.exists():
+        items = [json.loads(line) for line in WHATS_NEW_ITEMS.read_text(encoding="utf-8").splitlines() if line.strip()]
+        (OUT_DIR / "whats-new.html").write_text(build_whats_new(items, whats_new, built_on), encoding="utf-8")
     return shared_path, personal_path
 
 
@@ -894,14 +974,18 @@ def publish(config: dict[str, Any], shared_path: Path, personal_path: Path, shar
         subprocess.run(["gera", "update", config["gera_id"], str(shared_path)], check=True)
     elif shared:
         print("共有版は未公開です。初回は gera push で公開し、ID と URL を local-data/site.json に書いてください。")
-    target = config.get("personal_path")
-    if target:
+    for key, source, label in (("personal_path", personal_path, "個人版"),
+                               ("whats_new_path", OUT_DIR / "whats-new.html", "What's New")):
+        target = config.get(key)
+        if not target or not source.exists():
+            continue
+        # Private gera pages: the artifact manifest hook syncs the copy under ~/html-artifacts.
         target = Path(target).expanduser()
-        shutil.copyfile(personal_path, target)
+        shutil.copyfile(source, target)
         if MANIFEST_HOOK.exists():
             payload = json.dumps({"tool_input": {"file_path": str(target)}})
             subprocess.run([str(MANIFEST_HOOK)], input=payload, text=True, check=False)
-        print(f"個人版を更新: {target}")
+        print(f"{label}を更新: {target}")
 
 
 def main(argv: list[str] | None = None) -> int:

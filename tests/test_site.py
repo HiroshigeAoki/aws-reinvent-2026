@@ -3,7 +3,7 @@
 import unittest
 
 from scripts.reinvent import ValidationError, check_schedule
-from scripts.site import build_personal, build_shared, meters, merge_guides, validate_guide
+from scripts.site import build_personal, build_shared, build_whats_new, meters, merge_guides, validate_guide
 from tests.test_reinvent import catalog, item, schedule, session
 
 
@@ -331,6 +331,56 @@ class PersonalPageTests(unittest.TestCase):
     def test_review_note_must_be_text(self):
         with self.assertRaises(ValidationError):
             check_schedule(catalog(session()), schedule(dict(item("A101", "reserved"), review_ja=3)))
+
+
+WN = "https://aws.amazon.com/about-aws/whats-new/2026/12/"
+
+
+def wn_items():
+    return [
+        {"id": "a", "title": "Amazon Aurora adds hybrid search", "url": WN + "aurora/", "posted": "2026-12-01T17:00:00Z"},
+        {"id": "b", "title": "Amazon EC2 C9 instances are now available in Asia Pacific (Tokyo)", "url": WN + "c9/",
+         "posted": "2026-12-01T18:00:00Z"},
+        {"id": "c", "title": "AWS WAF adds bot rules <x>", "url": WN + "waf/", "posted": "2026-12-02T07:30:00Z"},
+        {"id": "d", "title": "Old launch", "url": WN + "old/", "posted": "2026-11-10T00:00:00Z"},
+    ]
+
+
+def wn_digest():
+    return {"updated_at": "2026-12-02T07:00:00", "items": [
+        {"title": "Amazon Aurora adds hybrid search", "url": WN + "aurora/", "posted": "2026-12-01",
+         "reviews": [{"project": "microfilm", "verdict": "try", "reason": "pg_bigm を置き換えられるか"},
+                     {"project": "rekinavi", "verdict": "skip", "reason": "検索なし"}]}]}
+
+
+class WhatsNewPageTest(unittest.TestCase):
+    def test_groups_by_las_vegas_day_newest_first(self):
+        html = build_whats_new(wn_items(), None, "2026-12-02 07:00 JST", since="2026-11-17")
+        self.assertIn("12/1（火）", html)
+        self.assertNotIn("12/2（水）", html)  # 07:30Z is 23:30 on 12/1 in Las Vegas
+        self.assertLess(html.index("AWS WAF adds bot rules"), html.index("Amazon Aurora adds hybrid search"))
+        self.assertIn("23:30", html)
+        self.assertNotIn("Old launch", html)
+        self.assertIn("&lt;x&gt;", html)
+        self.assertIn(f'href="{WN}aurora/"', html)
+
+    def test_folds_region_and_instance_news(self):
+        html = build_whats_new(wn_items(), None, "2026-12-02 07:00 JST", since="2026-11-17")
+        self.assertIn("リージョン・インスタンスの追加（1件）", html)
+        self.assertGreater(html.index("Amazon EC2 C9"), html.index("リージョン・インスタンスの追加"))
+        self.assertLess(html.index("Amazon Aurora adds hybrid search"), html.index("リージョン・インスタンスの追加"))
+
+    def test_shows_project_verdicts_and_lists_actions_first(self):
+        html = build_whats_new(wn_items(), wn_digest(), "2026-12-02 07:00 JST", since="2026-11-17")
+        self.assertIn("microfilm 試す", html)
+        self.assertIn("rekinavi 見送り", html)
+        self.assertIn("pg_bigm を置き換えられるか", html)
+        self.assertLess(html.index("プロジェクトで採用・試すもの"), html.index("12/1（火）"))
+
+    def test_page_is_script_free(self):
+        html = build_whats_new(wn_items(), wn_digest(), "2026-12-02 07:00 JST", since="2026-11-17")
+        self.assertIn("script-src 'none'", html)
+        self.assertNotIn("<script", html)
 
 
 if __name__ == "__main__":
