@@ -14,7 +14,7 @@ AuroraとAgentCoreで決済調査エージェント
 | 会場 | Wynn/Encore |
 | 開始 | 2026-12-04 10:30 PST |
 | 終了 | 2026-12-04 12:30 PST |
-| 確認日 | 2026-10-07 |
+| 確認日 | 2026-11-30 |
 | 出典 | [公式ページ](<https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=DAT438-R1>) |
 
 ## 候補にした理由

@@ -14,7 +14,7 @@ DevOps AgentとSecurity Agent
 | 会場 | Caesars Palace |
 | 開始 | 2026-12-02 08:30 PST |
 | 終了 | 2026-12-02 12:30 PST |
-| 確認日 | 2026-10-06 |
+| 確認日 | 2026-11-30 |
 | 出典 | [公式ページ](<https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=TNC302-R>) |
 
 ## 候補にした理由

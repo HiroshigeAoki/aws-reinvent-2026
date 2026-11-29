@@ -14,7 +14,7 @@ OTelとDevOps Agentで自動修復
 | 会場 | MGM Grand |
 | 開始 | 2026-12-02 16:30 PST |
 | 終了 | 2026-12-02 17:30 PST |
-| 確認日 | 2026-10-06 |
+| 確認日 | 2026-11-30 |
 | 出典 | [公式ページ](<https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=COM328-R1>) |
 
 ## 候補にした理由

@@ -171,6 +171,18 @@ class PersonalPageTests(unittest.TestCase):
         self.assertIn('class="pl pl-v"', html)
         self.assertIn('>Venetian</a>', html)
 
+    def test_personal_page_names_the_room_under_the_venue(self):
+        room = session(room="Venetian | Level 3 | Lido 3001A")
+        html = build_personal(catalog(room), events(), schedule(item("A101", "reserved")),
+                              "https://example.com/shared", "2026-10-07T14:00:00+09:00", "2026-10-07", guide())
+        self.assertIn('>Venetian</a><br><span class="room">Level 3 · Lido 3001A</span>', html)
+
+    def test_room_keeps_its_own_building_when_it_differs_from_the_venue(self):
+        room = session(room="Palazzo | Level 5 | Toscana 3701")
+        html = build_personal(catalog(room), events(), schedule(item("A101", "reserved")),
+                              "https://example.com/shared", "2026-10-07T14:00:00+09:00", "2026-10-07", guide())
+        self.assertIn('<span class="room">Palazzo · Level 5 · Toscana 3701</span>', html)
+
     def test_private_plans_show_only_on_personal_page(self):
         plan = {"title_ja": "招待パーティー", "starts_at": "2026-12-02T19:00:00-08:00",
                 "ends_at": "2026-12-02T21:00:00-08:00", "venue": "Example Hall", "note_ja": "申込済み"}

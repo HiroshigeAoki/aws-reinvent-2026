@@ -14,7 +14,7 @@ DevOps Agentで障害の調査と再発防止
 | 会場 | Caesars Palace |
 | 開始 | 2026-11-30 10:00 PST |
 | 終了 | 2026-11-30 12:00 PST |
-| 確認日 | 2026-10-06 |
+| 確認日 | 2026-11-30 |
 | 出典 | [公式ページ](<https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=TNC340-R>) |
 
 ## 候補にした理由

@@ -14,7 +14,7 @@
 | 会場 | Wynn/Encore |
 | 開始 | 2026-12-03 15:00 PST |
 | 終了 | 2026-12-03 17:00 PST |
-| 確認日 | 2026-10-06 |
+| 確認日 | 2026-11-30 |
 | 出典 | [公式ページ](<https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=SEC341>) |
 
 ## 候補にした理由

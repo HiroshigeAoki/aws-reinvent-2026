@@ -14,7 +14,7 @@ AppSecとAIペンテストのGameDay
 | 会場 | Caesars Palace |
 | 開始 | 2026-12-03 09:00 PST |
 | 終了 | 2026-12-03 12:00 PST |
-| 確認日 | 2026-10-06 |
+| 確認日 | 2026-11-30 |
 | 出典 | [公式ページ](<https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=GHJ305>) |
 
 ## 候補にした理由

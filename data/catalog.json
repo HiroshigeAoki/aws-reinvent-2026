@@ -21,13 +21,14 @@
       "starts_at": "2026-11-30T10:00:00-08:00",
       "ends_at": "2026-11-30T12:00:00-08:00",
       "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=TNC340-R",
-      "checked_on": "2026-10-06",
+      "checked_on": "2026-11-30",
       "topics": [
         "incident",
         "DevOps Agent",
         "hands-on"
       ],
-      "why_ja": "障害の調査結果をデプロイ時のゲートに変える流れを学ぶ。"
+      "why_ja": "障害の調査結果をデプロイ時のゲートに変える流れを学ぶ。",
+      "room": "Caesars Palace | Emperors Level | Augustus Ballroom V"
     },
     {
       "id": "GHJ306-S",
@@ -40,14 +41,15 @@
       "starts_at": "2026-11-30T14:00:00-08:00",
       "ends_at": "2026-11-30T17:00:00-08:00",
       "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=GHJ306-S",
-      "checked_on": "2026-10-06",
+      "checked_on": "2026-11-30",
       "topics": [
         "incident",
         "GameDay",
         "hands-on"
       ],
       "why_ja": "障害対応をチーム戦で実践する。",
-      "sponsor": "Datadog"
+      "sponsor": "Datadog",
+      "room": "Caesars Palace | Emperors Level | Palace Ballroom III"
     },
     {
       "id": "DAT406-R1",
@@ -60,33 +62,35 @@
       "starts_at": "2026-12-01T13:00:00-08:00",
       "ends_at": "2026-12-01T14:00:00-08:00",
       "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=DAT406-R1",
-      "checked_on": "2026-10-06",
+      "checked_on": "2026-11-30",
       "topics": [
         "archive",
         "GraphRAG",
         "Neptune"
       ],
-      "why_ja": "記事アーカイブのGraphRAG PoCの土台を作る。"
+      "why_ja": "記事アーカイブのGraphRAG PoCの土台を作る。",
+      "room": "MGM Grand | Level 3 | Room 301"
     },
     {
       "id": "SEC304",
       "year": 2026,
-      "title": "From Commit to Secure: Catch vulnerabilities at machine speed with AWS Continuum",
-      "title_ja": "Continuumでコミット時に脆弱性を検出",
+      "title": "Find and Fix Exploitable Code at Machine Speed with AWS Continuum",
+      "title_ja": "Continuumで悪用できるコードを見つけて直す",
       "format": "Builders' session",
       "level": 300,
       "venue": "Wynn/Encore",
       "starts_at": "2026-12-01T16:30:00-08:00",
       "ends_at": "2026-12-01T17:30:00-08:00",
       "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=SEC304",
-      "checked_on": "2026-10-07",
+      "checked_on": "2026-11-30",
       "topics": [
         "security",
         "CI/CD",
         "Continuum",
         "hands-on"
       ],
-      "why_ja": "CI/CDに脆弱性検出と修正案の提示を組み込む手順を試す。"
+      "why_ja": "CI/CDに脆弱性検出と修正案の提示を組み込む手順を試す。",
+      "room": "Wynn/Encore | Convention Promenade | Latour 7"
     },
     {
       "id": "TNC302-R",
@@ -99,16 +103,17 @@
       "starts_at": "2026-12-02T08:30:00-08:00",
       "ends_at": "2026-12-02T12:30:00-08:00",
       "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=TNC302-R",
-      "checked_on": "2026-10-06",
+      "checked_on": "2026-11-30",
       "topics": [
         "incident",
         "security",
         "bootcamp"
       ],
-      "why_ja": "診断と障害対応のエージェントを両方触る。"
+      "why_ja": "診断と障害対応のエージェントを両方触る。",
+      "room": "Caesars Palace | Emperors Level | Augustus Ballroom III"
     },
     {
-      "id": "DAT410-R",
+      "id": "DAT410-R1",
       "year": 2026,
       "title": "Build agentic hybrid retrieval with Amazon Aurora PostgreSQL",
       "title_ja": "Aurora PostgreSQLでハイブリッド検索",
@@ -117,14 +122,15 @@
       "venue": "MGM Grand",
       "starts_at": "2026-12-02T13:30:00-08:00",
       "ends_at": "2026-12-02T14:30:00-08:00",
-      "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=DAT410-R",
-      "checked_on": "2026-10-06",
+      "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=DAT410-R1",
+      "checked_on": "2026-11-30",
       "topics": [
         "archive",
         "search",
         "Aurora"
       ],
-      "why_ja": "記事検索のハイブリッド検索をAuroraで組む方法を持ち帰る。"
+      "why_ja": "記事検索のハイブリッド検索をAuroraで組む方法を持ち帰る。",
+      "room": "MGM Grand | Level 3 | Chairman's 363 | Content Hub | Builders' Session 1"
     },
     {
       "id": "COM328-R1",
@@ -137,12 +143,13 @@
       "starts_at": "2026-12-02T16:30:00-08:00",
       "ends_at": "2026-12-02T17:30:00-08:00",
       "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=COM328-R1",
-      "checked_on": "2026-10-06",
+      "checked_on": "2026-11-30",
       "topics": [
         "incident",
         "OpenTelemetry"
       ],
-      "why_ja": "検知から修正PRまでのつなぎ方とガードレールを学ぶ。"
+      "why_ja": "検知から修正PRまでのつなぎ方とガードレールを学ぶ。",
+      "room": "MGM Grand | Level 3 | Chairman's 363 | Content Hub | Code Talk"
     },
     {
       "id": "GHJ305",
@@ -155,13 +162,14 @@
       "starts_at": "2026-12-03T09:00:00-08:00",
       "ends_at": "2026-12-03T12:00:00-08:00",
       "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=GHJ305",
-      "checked_on": "2026-10-06",
+      "checked_on": "2026-11-30",
       "topics": [
         "security",
         "pentest",
         "GameDay"
       ],
-      "why_ja": "脆弱性の発見から修正までを実戦形式で行う。"
+      "why_ja": "脆弱性の発見から修正までを実戦形式で行う。",
+      "room": "Caesars Palace | Emperors Level | Palace Ballroom III"
     },
     {
       "id": "DAT438-R1",
@@ -174,14 +182,15 @@
       "starts_at": "2026-12-04T10:30:00-08:00",
       "ends_at": "2026-12-04T12:30:00-08:00",
       "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=DAT438-R1",
-      "checked_on": "2026-10-07",
+      "checked_on": "2026-11-30",
       "topics": [
         "agent",
         "Aurora",
         "AgentCore",
         "hands-on"
       ],
-      "why_ja": "DBの履歴を根拠に判断し、冪等に書き込むエージェントの作り方を学ぶ。"
+      "why_ja": "DBの履歴を根拠に判断し、冪等に書き込むエージェントの作り方を学ぶ。",
+      "room": "Wynn/Encore | Upper Convention Promenade | Cristal 3"
     },
     {
       "id": "SEC341",
@@ -194,14 +203,15 @@
       "starts_at": "2026-12-03T15:00:00-08:00",
       "ends_at": "2026-12-03T17:00:00-08:00",
       "url": "https://registration.awsevents.com/flow/awsevents/reinvent2026/eventcatalog/page/eventcatalog?search=SEC341",
-      "checked_on": "2026-10-06",
+      "checked_on": "2026-11-30",
       "topics": [
         "security",
         "agents",
         "Guardrails",
         "Cedar"
       ],
-      "why_ja": "攻撃を試しながら、エージェントの防御を1層ずつ足して効果を確かめる。"
+      "why_ja": "攻撃を試しながら、エージェントの防御を1層ずつ足して効果を確かめる。",
+      "room": "Wynn/Encore | Upper Convention Promenade | Cristal 1"
     }
   ]
 }

@@ -10,11 +10,11 @@
 | --- | --- | --- | --- | --- | --- |
 | 2026 / COM328-R1 | [Autonomous Remediation with OpenTelemetry and DevOps Agent](../sessions/2026/COM328-R1/README.md) | Code talk | 300 | 2026-12-02 16:30 PST | MGM Grand |
 | 2026 / DAT406-R1 | [Build agentic GraphRAG apps with Amazon Neptune](../sessions/2026/DAT406-R1/README.md) | Builders' session | 400 | 2026-12-01 13:00 PST | MGM Grand |
-| 2026 / DAT410-R | [Build agentic hybrid retrieval with Amazon Aurora PostgreSQL](../sessions/2026/DAT410-R/README.md) | Builders' session | 400 | 2026-12-02 13:30 PST | MGM Grand |
+| 2026 / DAT410-R1 | [Build agentic hybrid retrieval with Amazon Aurora PostgreSQL](../sessions/2026/DAT410-R1/README.md) | Builders' session | 400 | 2026-12-02 13:30 PST | MGM Grand |
 | 2026 / DAT438-R1 | [Build agentic payment investigators on Aurora PostgreSQL & AgentCore](../sessions/2026/DAT438-R1/README.md) | Workshop | 400 | 2026-12-04 10:30 PST | Wynn/Encore |
 | 2026 / GHJ305 | [AWS GameDay - Application Security & AI-Powered Penetration Testing](../sessions/2026/GHJ305/README.md) | Gamified learning | 300 | 2026-12-03 09:00 PST | Caesars Palace |
 | 2026 / GHJ306-S | [AWS GameDay - Service Reliability & Agentic Remediation ft\. Datadog](../sessions/2026/GHJ306-S/README.md) | Gamified learning | 300 | 2026-11-30 14:00 PST | Caesars Palace |
-| 2026 / SEC304 | [From Commit to Secure: Catch vulnerabilities at machine speed with AWS Continuum](../sessions/2026/SEC304/README.md) | Builders' session | 300 | 2026-12-01 16:30 PST | Wynn/Encore |
+| 2026 / SEC304 | [Find and Fix Exploitable Code at Machine Speed with AWS Continuum](../sessions/2026/SEC304/README.md) | Builders' session | 300 | 2026-12-01 16:30 PST | Wynn/Encore |
 | 2026 / SEC341 | [Build layered defenses for agentic AI from prompt to tool execution](../sessions/2026/SEC341/README.md) | Workshop | 300 | 2026-12-03 15:00 PST | Wynn/Encore |
 | 2026 / TNC302-R | [Agentic Powered AWS Frontier Agents](../sessions/2026/TNC302-R/README.md) | Bootcamp | 300 | 2026-12-02 08:30 PST | Caesars Palace |
 | 2026 / TNC340-R | [Resolving and Preventing Production Incidents with AWS DevOps Agent](../sessions/2026/TNC340-R/README.md) | Lab | 300 | 2026-11-30 10:00 PST | Caesars Palace |

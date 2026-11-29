@@ -95,6 +95,7 @@ ul.wn>li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-botto
 ul.wn>li>div{min-width:0;flex:1}
 .ic{flex:0 0 32px;width:32px;height:32px;border-radius:6px;background-color:var(--chip);background-size:contain;background-repeat:no-repeat;margin-top:2px}
 .wm{font-size:.8rem;color:var(--mut)}
+.room{font-size:.85rem;font-weight:600}
 ul.todo{list-style:none;margin:4px 0 0;padding:0;font-size:.92rem}
 ul.todo li{padding-left:1.5em;text-indent:-1.5em}
 ul.todo li::before{content:"\\2610";display:inline-block;width:1.5em;text-indent:0;color:var(--acc2)}
@@ -956,6 +957,14 @@ def build_whats_new(items: list[dict[str, Any]], digest: dict[str, Any] | None, 
     return page("AWS What's New（re:Invent 2026）", meta, "\n".join(body))
 
 
+def room_line(session: dict[str, Any]) -> str:
+    """The official room ("Venue | Level | Room"), without the venue the cell already shows."""
+    parts = [part.strip() for part in str(session.get("room") or "").split("|") if part.strip()]
+    if parts and parts[0] == session.get("venue"):
+        parts = parts[1:]
+    return f'<br><span class="room">{h(" · ".join(parts))}</span>' if parts else ""
+
+
 def build_personal(catalog: dict[str, Any], events: dict[str, Any], schedule: dict[str, Any],
                    shared_url: str | None, created: str, built_on: str, guide: dict[str, Any] | None = None,
                    refresh: dict[str, Any] | None = None, whats_new: dict[str, Any] | None = None) -> str:
@@ -982,7 +991,7 @@ def build_personal(catalog: dict[str, Any], events: dict[str, Any], schedule: di
         title = (f'<span class="id">{h(session["id"])}</span> {link(session["url"], session.get("title_ja") or session["title"])}'
                  f'<br><span class="en">{h(session["title"])} · {h(session["format"])} {h(session["level"])}</span>')
         rows.append((start, f'<tr><td class="tm">{h(clock(start, end, zone))}</td><td>{title}</td>'
-                            f'<td>{rich(session["venue"] or "未確認", places)}</td><td>{status}</td></tr>'))
+                            f'<td>{rich(session["venue"] or "未確認", places)}{room_line(session)}</td><td>{status}</td></tr>'))
     session_list = [s for _, s in active]
     for entry in events["events"]:
         start = parse_time(entry["starts_at"], "starts_at")
