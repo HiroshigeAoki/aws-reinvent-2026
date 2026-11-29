@@ -88,7 +88,7 @@ ol.prep>li.all::before{background:var(--ok);border-color:var(--ok)}
 ol.prep>li:target{background:var(--card);border-radius:0 8px 8px 0}
 .prep-when{font-size:.82rem;color:var(--mut);font-variant-numeric:tabular-nums}
 .prep-count{float:right;font-size:.82rem;color:var(--mut);font-variant-numeric:tabular-nums}
-ul.wn{margin:4px 0 12px;padding-left:1.1em}ul.wn li{margin:3px 0}
+ul.wn{margin:4px 0 12px;padding-left:1.1em}ul.wn li{margin:3px 0}li{overflow-wrap:anywhere}
 ul.todo{list-style:none;margin:4px 0 0;padding:0;font-size:.92rem}
 ul.todo li{padding-left:1.5em;text-indent:-1.5em}
 ul.todo li::before{content:"\\2610";display:inline-block;width:1.5em;text-indent:0;color:var(--acc2)}
@@ -795,13 +795,20 @@ def build_whats_new(items: list[dict[str, Any]], digest: dict[str, Any] | None, 
     reviews = {d["url"]: d.get("reviews") or [] for d in (digest or {}).get("items") or [] if is_text(d.get("url"))}
 
     def chips(url: str, with_reason: bool = False) -> str:
+        found = reviews.get(url, [])
+        if not found:
+            return ""
         out = []
-        for r in reviews.get(url, []):
+        for r in found:
             ja = verdict_ja(r.get("verdict"))
             css = "badge b-ok" if ja in {"採用", "試す", "対応済み"} else "badge mut"
-            out.append(f'<span class="{css}">{h(r.get("project", ""))} {h(ja)}</span>'
-                       + (f' <span class="mut">{h(r.get("reason", ""))}</span>' if with_reason else ""))
-        return (("<br>" if with_reason else " ") + ("<br>" if with_reason else " ").join(out)) if out else ""
+            out.append(f'<span class="{css}">{h(r.get("project", ""))} {h(ja)}</span>')
+        text = " " + " ".join(out)
+        if with_reason:
+            text += ('<details class="more"><summary>理由</summary><ul>' + "".join(
+                f'<li><b>{h(r.get("project", ""))}</b> <span class="mut">{h(r.get("reason", ""))}</span></li>'
+                for r in found) + "</ul></details>")
+        return text
 
     rows = []
     for item in items:
@@ -829,12 +836,13 @@ def build_whats_new(items: list[dict[str, Any]], digest: dict[str, Any] | None, 
         '<p class="mut">関係しそうな発表は各プロジェクトのmainが採用を判断し、その結果を発表の横に付けています。'
         'リージョン追加・新しいインスタンス・マイナーバージョンは日ごとに畳んでいます。</p>',
     ]
+    body.append('<nav class="days">' + "".join(
+        f'<a href="#d-{h(day)}">{h(day_label(day))}</a>' for day in days) + "</nav>")
     if acts:
         body.append("<h2>プロジェクトで採用・試すもの</h2><ul>"
                     + "".join(f'<li><span class="tm mut">{h(day_label(p.date().isoformat()))}</span> '
                               f'{link(i["url"], i["title"])}{chips(i["url"], True)}</li>' for p, i in acts) + "</ul>")
-    body.append('<h2>日別</h2><nav class="days">' + "".join(
-        f'<a href="#d-{h(day)}">{h(day_label(day))}</a>' for day in days) + "</nav>")
+    body.append("<h2>日別</h2>")
     for day, entries in days.items():
         main = [line(p, i) for p, i in entries if not ROUTINE_NEWS.search(i["title"])]
         routine = [line(p, i) for p, i in entries if ROUTINE_NEWS.search(i["title"])]
