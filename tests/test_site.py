@@ -375,7 +375,8 @@ class WhatsNewPageTest(unittest.TestCase):
         self.assertIn("microfilm 試す", html)
         self.assertIn("rekinavi 見送り", html)
         self.assertIn("pg_bigm を置き換えられるか", html)
-        self.assertLess(html.index("プロジェクトで採用・試すもの"), html.index("12/1（火）"))
+        self.assertLess(html.index("プロジェクトで採用・試すもの"), html.index('<h3 id="d-2026-12-01"'))
+        self.assertLess(html.index('href="#d-2026-12-01"'), html.index("プロジェクトで採用・試すもの"))
 
     def test_page_is_script_free(self):
         html = build_whats_new(wn_items(), wn_digest(), "2026-12-02 07:00 JST", since="2026-11-17")
