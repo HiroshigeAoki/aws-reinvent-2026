@@ -127,6 +127,8 @@ class SharedPageTests(unittest.TestCase):
             validate_guide(guide(map_streets=bad))
         with self.assertRaises(ValidationError):
             validate_guide(guide(map_streets=[dict(bad[0], points=[[36.1, -115.1], [36.2, -115.1]], kind="river")]))
+        with self.assertRaises(ValidationError):
+            validate_guide(guide(map_streets=[dict(bad[0], points=[[36.1, -115.1], [36.2, -115.1]], label_dy='0" onload="x')]))
 
     def test_map_embeds_walking_legs_and_time_board_below(self):
         g = guide(map_legs=[{"from": "venetian", "to": "mgm"}], map_board={"to": "mgm"})

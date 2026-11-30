@@ -282,8 +282,10 @@ def validate_guide(guide: Any) -> dict[str, Any]:
         pts = street.get("points") if isinstance(street, dict) else None
         if not (isinstance(street, dict) and is_text(street.get("name")) and street.get("kind") in STREET_KINDS
                 and isinstance(pts, list) and len(pts) >= 2
-                and all(isinstance(q, list) and len(q) == 2 and all(isinstance(c, (int, float)) for c in q) for q in pts)):
-            errors.append(f"{label}: name、kind（{' / '.join(STREET_KINDS)}）、2点以上の points（[緯度, 経度]）が必要です")
+                and all(isinstance(q, list) and len(q) == 2 and all(isinstance(c, (int, float)) for c in q) for q in pts)
+                and all(isinstance(street.get(k, 0), (int, float)) for k in ("label_at", "label_dy"))):
+            errors.append(f"{label}: name、kind（{' / '.join(STREET_KINDS)}）、2点以上の points（[緯度, 経度]）、"
+                          "数値の label_at / label_dy が必要です")
             continue
         try:
             validate_url(street.get("source"), f"{label} 出典")
@@ -584,7 +586,7 @@ def venue_map(guide: dict[str, Any]) -> str:
         label = "Las Vegas Blvd（ストリップ）" if street["kind"] == "strip" else street["name"]
         cls = "strip-label" if street["kind"] == "strip" else "st-label"
         parts.append(f'<text class="{cls}" transform="translate({x:.1f},{y:.1f}) rotate({angle:.1f})" '
-                     f'y="{street.get("label_dy", -5)}" text-anchor="middle">{h(label)}</text>')
+                     f'y="{float(street.get("label_dy", -5)):.1f}" text-anchor="middle">{h(label)}</text>')
     by_id = {v["id"]: v for v in venues}
     stay_id = (guide.get("stay") or {}).get("venue")
     for leg in guide.get("map_legs", []):
