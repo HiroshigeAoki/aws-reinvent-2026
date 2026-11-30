@@ -107,34 +107,56 @@ ul.todo li.done::before{content:"\\2611";color:var(--ok)}
 .c p{margin:0;font-size:.9rem}
 .src{font-size:.76rem;color:var(--mut);margin-top:6px}
 .mapwrap{overflow-x:auto;max-width:640px;margin:0 0 12px}
-svg.map{display:block;width:100%;min-width:540px;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0}
+svg.map{display:block;width:100%;min-width:540px;height:auto;background:#c9e3ec;border:1px solid var(--line);border-radius:10px;margin:0}
 svg.map text{fill:var(--fg);font-size:13px}
-svg.map .strip{fill:none;stroke:var(--line);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
-svg.map .rail{fill:none;stroke:var(--acc2);stroke-width:2.5;stroke-dasharray:6 4}
-svg.map .stn{fill:var(--card);stroke:var(--acc2);stroke-width:2}
-svg.map .stn-label{fill:var(--acc2);font-size:10.5px}
-svg.map circle{fill:var(--acc)}
-svg.map a .venue{fill:var(--acc);font-weight:700;text-decoration:underline}
-svg.map .role{fill:var(--mut);font-size:11px}
+svg.map .land{fill:#c9e3ec}
+svg.map polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.map .st{stroke:#fff;stroke-width:5}
+svg.map .fwy-edge{stroke:#9dbfcc;stroke-width:10}
+svg.map .fwy{stroke:#fdfcf3;stroke-width:7}
+svg.map .strip-edge{stroke:#fff;stroke-width:10}
+svg.map .strip{stroke:#2f9e44;stroke-width:5}
+svg.map .rail-edge{stroke:#2563a6;stroke-width:6}
+svg.map .rail{stroke:#a9cdf0;stroke-width:2}
+svg.map .st-label,svg.map .strip-label,svg.map .lm,svg.map .note,svg.map .credit,svg.map .venue,svg.map .leg-label{paint-order:stroke;stroke-linejoin:round}
+svg.map .st-label{fill:#3d4b55;font-size:10px;stroke:#c9e3ec;stroke-width:3px}
+svg.map .strip-label{fill:#1f6e30;font-size:11px;font-weight:700;stroke:#fff;stroke-width:3px}
+svg.map .shield path{fill:#1d4f91;stroke:#fff;stroke-width:1.5}
+svg.map .shield .shield-top{fill:#c8312b;stroke:none}
+svg.map .shield text{fill:#fff;font-size:10px;font-weight:700}
+svg.map .stn{fill:#e4572e;stroke:#fff;stroke-width:1.5}
+svg.map .stn-tag rect{fill:#e4572e}
+svg.map .stn-tag text{fill:#fff;font-size:11px;font-weight:700;font-style:italic}
+svg.map .lm-dot{fill:#2e8b57;stroke:#fff;stroke-width:1.2}
+svg.map .lm{fill:#34424c;font-size:10.5px;stroke:#c9e3ec;stroke-width:3px}
+svg.map .sphere{fill:#3f6fb5;stroke:#fff;stroke-width:1.5}
+svg.map .sphere-line{fill:none;stroke:#cfe3f7;stroke-width:.8}
+svg.map .wheel{fill:none;stroke:#5f6670;stroke-width:1.6}
+svg.map .bf{fill:var(--pfg,var(--acc))}
+svg.map .bs{fill:var(--pfg,var(--acc));opacity:.7}
+svg.map .bt{fill:var(--pbg,#fff);stroke:var(--pfg,var(--acc));stroke-width:.8}
+svg.map .bw{fill:var(--pbg,#fff);opacity:.85}
+svg.map a .venue{fill:var(--pfg,var(--acc));font-weight:700;text-decoration:underline;stroke:#fff;stroke-width:3.5px}
+svg.map .note{fill:#3d4b55;font-size:11px;stroke:#c9e3ec;stroke-width:3px}
+svg.map .credit{fill:#5f6670;font-size:9px;stroke:#c9e3ec;stroke-width:2px}
 svg.map .bar{stroke:var(--fg);stroke-width:3}
-svg.map .leg{stroke:var(--mut);stroke-width:2;stroke-dasharray:0 5;stroke-linecap:round}
-svg.map .leg-label{fill:var(--fg);font-size:11.5px;font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+svg.map .compass path{fill:#1d4f91;stroke:#fff;stroke-width:1}
+svg.map .compass text{fill:#1d4f91;font-size:12px;font-weight:700}
+svg.map .leg{stroke:#34424c;stroke-width:2.2;stroke-dasharray:0 5;stroke-linecap:round}
+svg.map .leg-label{fill:var(--fg);font-size:11.5px;font-weight:600;stroke:#fff;stroke-width:4px}
 svg.map .leg-km{fill:var(--mut);font-weight:400}
-svg.map .board rect{fill:var(--bg);stroke:var(--line)}
-svg.map .board text{font-size:12px}
-svg.map .board .board-title{font-weight:700;font-size:13px}
-svg.map .board .board-head{fill:var(--mut);font-size:10.5px}
-svg.map .board .board-mono{fill:var(--acc2);font-weight:700}
-svg.map .board .board-walk{fill:var(--mut)}
-svg.map .board .board-shuttle{fill:var(--fg);font-size:11px}
-svg.map .board .role{font-size:10.5px}
+.board-box{max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 12px}
+.board-title{font-weight:700;margin:0 0 4px}
+table.board{font-size:.9rem;background:none}
+table.board th,table.board td{border:0;border-bottom:1px solid var(--line);padding:3px 6px}
+table.board th{background:none;color:var(--mut);font-size:.78rem;font-weight:400}
+table.board td.bn{color:var(--pfg,var(--fg));font-weight:600}
+table.board td.bm{color:var(--acc2);font-weight:700;font-variant-numeric:tabular-nums}
+.board-box p.mut{font-size:.8rem;margin:6px 0 0}
 a.pl,span.pl{display:inline-block;padding:0 .45em;margin:0 .12em;border-radius:5px;line-height:1.55;font-size:.92em;white-space:nowrap;text-decoration:none;color:var(--fg);background:var(--chip);border:1px solid var(--line)}
 a.pl:hover{border-color:currentColor}
 a.pl:focus-visible{outline:2px solid var(--acc2);outline-offset:1px}
 a.pl-v,span.pl-v{background:var(--pbg,var(--venuebg));border-color:transparent;color:var(--pfg,var(--venuefg));font-weight:600}
-svg.map a[class^="c-"] circle{fill:var(--pfg)}
-svg.map a[class^="c-"] .venue{fill:var(--pfg)}
-svg.map .board .bn{fill:var(--pfg);font-weight:600}
 a.pl-st,span.pl-st{background:var(--stnbg);border-color:transparent;color:var(--acc2)}
 .b-stay{color:var(--ok);font-weight:600}
 svg.map .stay{fill:var(--ok);font-size:11px;font-weight:600;text-decoration:none}
@@ -255,6 +277,18 @@ def validate_guide(guide: Any) -> dict[str, Any]:
     if stay is not None and not (isinstance(stay, dict) and is_text(stay.get("venue"))
                                  and all(is_text(p) for p in stay.get("points_ja", []))):
         errors.append("guide.stay: venue（会場 id）と points_ja（文字列の配列）が必要です")
+    for index, street in enumerate(guide.get("map_streets", [])):
+        label = f"guide.map_streets[{index}]"
+        pts = street.get("points") if isinstance(street, dict) else None
+        if not (isinstance(street, dict) and is_text(street.get("name")) and street.get("kind") in STREET_KINDS
+                and isinstance(pts, list) and len(pts) >= 2
+                and all(isinstance(q, list) and len(q) == 2 and all(isinstance(c, (int, float)) for c in q) for q in pts)):
+            errors.append(f"{label}: name、kind（{' / '.join(STREET_KINDS)}）、2点以上の points（[緯度, 経度]）が必要です")
+            continue
+        try:
+            validate_url(street.get("source"), f"{label} 出典")
+        except ValidationError as exc:
+            errors.append(str(exc))
     line = guide.get("monorail")
     if line is not None:
         stations, gaps = line.get("stations"), line.get("minutes")
@@ -411,102 +445,225 @@ def walk_minutes(distance: float) -> int:
     return max(1, round(distance * 1.3 / 75))
 
 
+MAP_WIDTH, MAP_MAX_HEIGHT = 600, 900
+STREET_KINDS = ("street", "freeway", "strip", "monorail")
+
+
+def map_frame(guide: dict[str, Any], venues: list[dict[str, Any]]) -> dict[str, float]:
+    frame = guide.get("map_frame")
+    if isinstance(frame, dict) and all(isinstance(frame.get(k), (int, float)) for k in ("north", "south", "east", "west")):
+        return frame
+    return {"north": max(v["lat"] for v in venues) + 0.002, "south": min(v["lat"] for v in venues) - 0.002,
+            "east": max(v["lon"] for v in venues) + 0.004, "west": min(v["lon"] for v in venues) - 0.004}
+
+
+def text_width(text: str, size: float) -> float:
+    """Rough rendered width: narrow ASCII, full-width CJK."""
+    return sum(size * (0.62 if ord(c) < 128 else 1.0) for c in text)
+
+
+def along(line: list[tuple[float, float]], fraction: float) -> tuple[float, float, float]:
+    """Point and readable angle (degrees) at a fraction of a polyline's length."""
+    segments = [(a, b, math.dist(a, b)) for a, b in zip(line, line[1:])]
+    target = sum(d for _, _, d in segments) * fraction
+    for (ax, ay), (bx, by), d in segments:
+        if target <= d or (bx, by) == line[-1]:
+            t = min(target / d, 1) if d else 0
+            angle = math.degrees(math.atan2(by - ay, bx - ax))
+            if angle > 90:
+                angle -= 180
+            elif angle <= -90:
+                angle += 180
+            return ax + (bx - ax) * t, ay + (by - ay) * t, angle
+        target -= d
+    return line[0][0], line[0][1], 0.0
+
+
+def clip_runs(line: list[tuple[float, float]], width: float, height: float) -> list[list[tuple[float, float]]]:
+    """Pieces of a polyline inside the 0..width x 0..height box (Liang-Barsky per segment)."""
+    runs: list[list[tuple[float, float]]] = []
+    for (ax, ay), (bx, by) in zip(line, line[1:]):
+        t0, t1, dx, dy = 0.0, 1.0, bx - ax, by - ay
+        for p_, q_ in ((-dx, ax), (dx, width - ax), (-dy, ay), (dy, height - ay)):
+            if p_ == 0:
+                if q_ < 0:
+                    t0, t1 = 1.0, 0.0
+                continue
+            t = q_ / p_
+            if p_ < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+        if t0 > t1:
+            continue
+        start, end = (ax + t0 * dx, ay + t0 * dy), (ax + t1 * dx, ay + t1 * dy)
+        if runs and runs[-1][-1] == start:
+            runs[-1].append(end)
+        else:
+            runs.append([start, end])
+    return runs
+
+
+def building(x: float, y: float) -> str:
+    """A small isometric block standing on (x, y)."""
+    windows = "".join(f'<rect class="bw" x="{x - 7 + 4.5 * c:.1f}" y="{y - 10 + 5 * r:.1f}" width="2.6" height="3"/>'
+                      for r in range(3) for c in range(3))
+    return (f'<path class="bt" d="M{x - 9:.1f},{y - 13:.1f}l6,-5h14l-6,5z"/>'
+            f'<path class="bs" d="M{x + 5:.1f},{y - 13:.1f}l6,-5v17l-6,5z"/>'
+            f'<rect class="bf" x="{x - 9:.1f}" y="{y - 13:.1f}" width="14" height="18"/>{windows}')
+
+
+def landmark_icon(kind: Any, x: float, y: float) -> str:
+    if kind == "sphere":
+        return (f'<circle class="sphere" cx="{x:.1f}" cy="{y:.1f}" r="8"/>'
+                f'<ellipse class="sphere-line" cx="{x:.1f}" cy="{y:.1f}" rx="3.5" ry="8"/>'
+                f'<line class="sphere-line" x1="{x - 8:.1f}" y1="{y:.1f}" x2="{x + 8:.1f}" y2="{y:.1f}"/>')
+    if kind == "wheel":
+        return (f'<circle class="wheel" cx="{x:.1f}" cy="{y:.1f}" r="6"/>'
+                f'<circle class="lm-dot" cx="{x:.1f}" cy="{y:.1f}" r="1.6"/>')
+    return f'<circle class="lm-dot" cx="{x:.1f}" cy="{y:.1f}" r="3.5"/>'
+
+
 def venue_map(guide: dict[str, Any]) -> str:
-    """To-scale map: Strip, monorail, venues (linked to Google Maps), scale bar."""
+    """To-scale map in the style of the monorail station boards: streets, the Strip, the monorail with
+    station tags, venues as small buildings (linked to Google Maps), landmarks, walking legs, scale bar."""
     venues = [v for v in guide.get("venues", []) if has_point(v)]
-    points = [p for p in guide.get("map_points", []) if has_point(p)]
     if len(venues) < 2:
         return ""
-    north, south = max(v["lat"] for v in venues) + 0.002, min(v["lat"] for v in venues) - 0.002
-    east = max(v["lon"] for v in venues) + 0.002
-    points = [p for p in points if p.get("kind") == "airport" or (south <= p["lat"] <= north and p["lon"] <= east)]
-    framed = venues + [p for p in points if p.get("kind") in {"monorail", "strip"}]
-    lat0 = math.radians(sum(v["lat"] for v in venues) / len(venues))
-    def project(entry):
-        return (entry["lon"] * 111320 * math.cos(lat0), -entry["lat"] * 110574)
-    xs, ys = zip(*(project(e) for e in framed))
-    min_x, max_x, min_y, max_y = min(xs), max(xs), min(ys), max(ys)
-    width, max_height, pad_x, pad_y = 640, 640, 150, 40
-    scale = min((width - 2 * pad_x) / ((max_x - min_x) or 1), (max_height - 2 * pad_y) / ((max_y - min_y) or 1))
-    height = round((max_y - min_y) * scale + 2 * pad_y)
-    left = (width - (max_x - min_x) * scale) / 2
+    frame = map_frame(guide, venues)
+    points = [p for p in guide.get("map_points", []) if has_point(p)]
+    lat0 = math.radians((frame["north"] + frame["south"]) / 2)
+    def project(lat, lon):
+        return lon * 111320 * math.cos(lat0), -lat * 110574
+    (x0, y0), (x1, y1) = project(frame["north"], frame["west"]), project(frame["south"], frame["east"])
+    scale = min(MAP_WIDTH / ((x1 - x0) or 1), MAP_MAX_HEIGHT / ((y1 - y0) or 1))
+    width, height = MAP_WIDTH, round((y1 - y0) * scale)
+    left = (width - (x1 - x0) * scale) / 2
+    def at(lat, lon):
+        px, py = project(lat, lon)
+        return left + (px - x0) * scale, (py - y0) * scale
     def xy(entry):
-        px, py = project(entry)
-        return left + (px - min_x) * scale, pad_y + (py - min_y) * scale
-    parts = [f'<svg class="map" viewBox="0 0 {width} {height}" role="img" aria-label="会場の位置（縮尺あり）">']
-    strip = [xy(p) for p in points if p.get("kind") == "strip"]
-    if len(strip) >= 2:
-        path = " ".join(f"{x:.1f},{y:.1f}" for x, y in sorted(strip, key=lambda q: q[1]))
-        parts.append(f'<polyline class="strip" points="{path}"/>')
-        top = min(strip, key=lambda q: q[1])
-        parts.append(f'<text class="role" x="{top[0] - 12:.1f}" y="{top[1] + 4:.1f}" text-anchor="end">Las Vegas Blvd（ストリップ）</text>')
+        return at(entry["lat"], entry["lon"])
+    def inside(lat, lon):
+        return frame["south"] <= lat <= frame["north"] and frame["west"] <= lon <= frame["east"]
+    def path(line):
+        return " ".join(f"{x:.1f},{y:.1f}" for x, y in line)
+    streets = [s for s in guide.get("map_streets", []) if s.get("kind") in STREET_KINDS]
+    parts = [f'<svg class="map" viewBox="0 0 {width} {height}" role="img" aria-label="会場の位置（縮尺あり）">',
+             f'<defs><clipPath id="mapclip"><rect width="{width}" height="{height}"/></clipPath></defs>',
+             f'<rect class="land" width="{width}" height="{height}"/><g clip-path="url(#mapclip)">']
+    order = {"street": 0, "freeway": 1, "strip": 2, "monorail": 3}
+    for street in sorted(streets, key=lambda s: order[s["kind"]]):
+        line = path(at(lat, lon) for lat, lon in street["points"])
+        kind = street["kind"]
+        if kind == "street":
+            parts.append(f'<polyline class="st" points="{line}"/>')
+        elif kind == "freeway":
+            parts.append(f'<polyline class="fwy-edge" points="{line}"/><polyline class="fwy" points="{line}"/>')
+        elif kind == "strip":
+            parts.append(f'<polyline class="strip-edge" points="{line}"/><polyline class="strip" points="{line}"/>')
+        else:
+            parts.append(f'<polyline class="rail-edge" points="{line}"/><polyline class="rail" points="{line}"/>')
+    rail = [(xy(p), p) for p in points if p.get("kind") == "monorail" and inside(p["lat"], p["lon"])]
+    if len(rail) >= 2 and not any(s["kind"] == "monorail" for s in streets):
+        line = path(q for q, _ in sorted(rail, key=lambda r: r[0][1]))
+        parts.append(f'<polyline class="rail-edge" points="{line}"/><polyline class="rail" points="{line}"/>')
+    parts.append("</g>")
+    for street in streets:
+        runs = clip_runs([at(lat, lon) for lat, lon in street["points"]], width, height)
+        if not runs or street["kind"] == "monorail":
+            continue
+        shown = max(runs, key=lambda run: sum(math.dist(a, b) for a, b in zip(run, run[1:])))
+        x, y, angle = along(shown, street.get("label_at", 0.5))
+        if street["kind"] == "freeway":
+            number = street["name"].rpartition("-")[2]
+            parts.append(f'<g class="shield" transform="translate({x:.1f},{y:.1f})">'
+                         f'<path d="M-11,-11h22v9q0,10-11,14q-11-4-11-14z"/><path class="shield-top" d="M-11,-11h22v5h-22z"/>'
+                         f'<text y="5" text-anchor="middle">{h(number)}</text></g>')
+            continue
+        label = "Las Vegas Blvd（ストリップ）" if street["kind"] == "strip" else street["name"]
+        cls = "strip-label" if street["kind"] == "strip" else "st-label"
+        parts.append(f'<text class="{cls}" transform="translate({x:.1f},{y:.1f}) rotate({angle:.1f})" '
+                     f'y="{street.get("label_dy", -5)}" text-anchor="middle">{h(label)}</text>')
     by_id = {v["id"]: v for v in venues}
     stay_id = (guide.get("stay") or {}).get("venue")
     for leg in guide.get("map_legs", []):
         a, b = by_id.get(leg["from"]), by_id.get(leg["to"])
         if not a or not b:
             continue
-        (x1, y1), (x2, y2) = xy(a), xy(b)
+        (ax, ay), (bx, by) = xy(a), xy(b)
         d = meters(a, b)
-        mx, my = (x1 + x2) / 2 + leg.get("dx", 10), (y1 + y2) / 2 + leg.get("dy", 0)
+        mx, my = (ax + bx) / 2 + leg.get("dx", 10), (ay + by) / 2 + leg.get("dy", 0)
         anchor = "end" if leg.get("dx", 10) < 0 else "start"
-        parts.append(f'<line class="leg" x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>'
+        parts.append(f'<line class="leg" x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}"/>'
                      f'<text class="leg-label" x="{mx:.1f}" y="{my:.1f}" text-anchor="{anchor}">'
                      f'徒歩{walk_minutes(d)}分<tspan class="leg-km"> {d / 1000:.1f}km</tspan></text>')
-    rail = [(xy(p), p) for p in points if p.get("kind") == "monorail"]
-    if len(rail) >= 2:
-        path = " ".join(f"{x:.1f},{y:.1f}" for (x, y), _ in sorted(rail, key=lambda q: q[0][1]))
-        parts.append(f'<polyline class="rail" points="{path}"/>')
-        for (x, y), station in rail:
-            east = station.get("label_side") == "right"
-            query = {"name": station["name"], "maps_query": station.get("maps_query") or f'{station["name"]} Station, Las Vegas Monorail'}
-            parts.append(f'<a href="{h(maps_url(query))}" target="_blank" rel="noopener">'
-                         f'<rect class="stn" x="{x - 4:.1f}" y="{y - 4:.1f}" width="8" height="8"/>'
-                         f'<text class="stn-label" x="{x + 8 if east else x - 8:.1f}" y="{y + 4:.1f}" text-anchor="{"start" if east else "end"}">{h(station["name"])}駅</text></a>')
+    for point in points:
+        if point.get("kind") != "landmark" or not inside(point["lat"], point["lon"]):
+            continue
+        x, y = xy(point)
+        west = point.get("label_side") == "left"
+        gap = 11 if point.get("icon") in ("sphere", "wheel") else 6
+        tx, ty = (x - gap if west else x + gap), y + 4 + point.get("label_dy", 0)
+        parts.append(f'<g class="lmk">{landmark_icon(point.get("icon"), x, y)}'
+                     f'<text class="lm" x="{tx:.1f}" y="{ty:.1f}" text-anchor="{"end" if west else "start"}">{h(point["name"])}</text></g>')
+    for (x, y), station in rail:
+        west = station.get("label_side") == "left"
+        label = f'{station["name"]}駅'
+        tw = text_width(label, 11) + 12
+        tx = x - 9 - tw if west else x + 9
+        ty = y - 9 + station.get("label_dy", 0)
+        query = {"name": station["name"], "maps_query": station.get("maps_query") or f'{station["name"]} Station, Las Vegas Monorail'}
+        parts.append(f'<a href="{h(maps_url(query))}" target="_blank" rel="noopener">'
+                     f'<rect class="stn" x="{x - 5:.1f}" y="{y - 5:.1f}" width="10" height="10"/>'
+                     f'<g class="stn-tag"><rect x="{tx:.1f}" y="{ty:.1f}" width="{tw:.1f}" height="18" rx="2"/>'
+                     f'<text x="{tx + 6:.1f}" y="{ty + 13:.1f}">{h(label)}</text></g></a>')
     for venue in venues:
         x, y = xy(venue)
         west = venue.get("label_side") == "left"
-        anchor, tx = ("end", x - 10) if west else ("start", x + 10)
-        ty = y + 4 + venue.get("label_dy", 0)
+        anchor, tx = ("end", x - 13) if west else ("start", x + 15)
+        ty = y - 2 + venue.get("label_dy", 0)
         tone = f' class="c-{venue["color"]}"' if venue.get("color") in VENUE_COLORS else ""
         stay = '<tspan class="stay"> 宿泊先</tspan>' if venue["id"] == stay_id else ""
-        parts.append(f'<a{tone} href="{h(maps_url(venue))}" target="_blank" rel="noopener">'
-                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7"/>'
+        parts.append(f'<a{tone} href="{h(maps_url(venue))}" target="_blank" rel="noopener">{building(x, y)}'
                      f'<text class="venue" x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}">{h(venue["name"])}{stay}</text></a>')
-    hub = by_id.get(stay_id) or by_id.get((guide.get("map_board") or {}).get("to"))
-    if hub:
-        others = sorted((v for v in venues if v is not hub), key=lambda v: -v["lat"])
-        bw, row = 236, 20
-        bh = 46 + row * len(others) + 42
-        bx = width - bw - 12
-        by = (min(xy(v)[1] for v in others[-2:]) + xy(hub)[1]) / 2 - bh / 2
-        wait = (guide.get("monorail") or {}).get("headway_max", 0)
-        parts.append(f'<g class="board"><rect x="{bx:.1f}" y="{by:.1f}" width="{bw}" height="{bh}" rx="8"/>'
-                     f'<text class="board-title" x="{bx + 12:.1f}" y="{by + 20:.1f}">{h(hub["name"])}{"（宿泊先）から" if hub["id"] == stay_id else "まで"}</text>'
-                     f'<text class="board-head" x="{bx + 124:.1f}" y="{by + 38:.1f}">モノレール</text>'
-                     f'<text class="board-head" x="{bx + bw - 12:.1f}" y="{by + 38:.1f}" text-anchor="end">徒歩</text>')
-        for i, v in enumerate(others):
-            ty = by + 58 + row * i
-            trip = monorail_trip(guide, v, hub)
-            mono = f"{trip[0]}〜{trip[0] + wait}分" if trip else "—"
-            tone = f' class="bn c-{v["color"]}"' if v.get("color") in VENUE_COLORS else ""
-            parts.append(f'<text{tone} x="{bx + 12:.1f}" y="{ty:.1f}">{h(v["name"])}</text>'
-                         f'<text class="board-mono" x="{bx + 124:.1f}" y="{ty:.1f}">{mono}</text>'
-                         f'<text class="board-walk" x="{bx + bw - 12:.1f}" y="{ty:.1f}" text-anchor="end">'
-                         f'{walk_minutes(meters(v, hub))}分</text>')
-        parts.append(f'<text class="board-shuttle" x="{bx + 12:.1f}" y="{by + bh - 26:.1f}">シャトル: 2026年の路線と時刻は未公表</text>'
-                     f'<text class="role" x="{bx + 12:.1f}" y="{by + bh - 8:.1f}">モノレールは電車待ち込み。館内の移動は別</text></g>')
     bar = 500 * scale
-    parts.append(f'<line class="bar" x1="20" y1="{height - 20}" x2="{20 + bar:.1f}" y2="{height - 20}"/>'
-                 f'<text class="role" x="20" y="{height - 28}">500m（徒歩約7〜9分）</text>'
-                 f'<text class="role" x="{width - 20}" y="24" text-anchor="end">↑ 北</text>')
+    cx, cy = width - 40, height - 74
+    parts.append(f'<g class="bar-box"><line class="bar" x1="16" y1="{height - 18}" x2="{16 + bar:.1f}" y2="{height - 18}"/>'
+                 f'<text class="note" x="16" y="{height - 26}">500m（徒歩約7〜9分）</text></g>'
+                 f'<g class="compass"><path d="M{cx},{cy - 22}l5,17l17,5l-17,5l-5,17l-5,-17l-17,-5l17,-5z"/>'
+                 f'<text x="{cx}" y="{cy - 26}" text-anchor="middle">N</text></g>')
     airport = next((p for p in points if p.get("kind") == "airport"), None)
     if airport:
         nearest = min(venues, key=lambda v: meters(v, airport))
-        parts.append(f'<text class="role" x="{width - 20}" y="{height - 20}" text-anchor="end">'
-                     f'空港（LAS）は{h(nearest["name"])}から南東へ約{meters(nearest, airport) / 1000:.1f}km（図の外）</text>')
+        parts.append(f'<text class="note" x="{width - 12}" y="{height - 26}" text-anchor="end">'
+                     f'↘ 空港（LAS）は{h(nearest["name"])}から約{meters(nearest, airport) / 1000:.1f}km</text>')
+    if streets:
+        parts.append(f'<text class="credit" x="{width - 12}" y="{height - 10}" text-anchor="end">道路と線路: © OpenStreetMap contributors</text>')
     parts.append("</svg>")
     return "\n".join(parts)
+
+
+def time_board(guide: dict[str, Any]) -> str:
+    """Monorail and walking minutes from the hotel (or the far venue) to every other venue."""
+    venues = [v for v in guide.get("venues", []) if has_point(v)]
+    by_id = {v["id"]: v for v in venues}
+    stay_id = (guide.get("stay") or {}).get("venue")
+    hub = by_id.get(stay_id) or by_id.get((guide.get("map_board") or {}).get("to"))
+    if not hub:
+        return ""
+    wait = (guide.get("monorail") or {}).get("headway_max", 0)
+    rows = []
+    for v in sorted((v for v in venues if v is not hub), key=lambda v: -v["lat"]):
+        trip = monorail_trip(guide, v, hub)
+        mono = f"{trip[0]}〜{trip[0] + wait}分" if trip else "—"
+        tone = f' c-{v["color"]}' if v.get("color") in VENUE_COLORS else ""
+        rows.append(f'<tr><td class="bn{tone}">{h(v["name"])}</td><td class="bm">{mono}</td>'
+                    f'<td class="tm">{walk_minutes(meters(v, hub))}分</td></tr>')
+    title = f'{h(hub["name"])}{"（宿泊先）から" if hub["id"] == stay_id else "まで"}'
+    return (f'<div class="board-box"><p class="board-title">{title}</p><table class="board">'
+            '<tr><th>会場</th><th>モノレール</th><th>徒歩</th></tr>' + "".join(rows) + '</table>'
+            '<p class="mut">シャトル: 2026年の路線と時刻は未公表。モノレールは電車待ち込み。館内の移動は別。</p></div>')
 
 
 def monorail_trip(guide: dict[str, Any], a: dict[str, Any], b: dict[str, Any]) -> tuple[int, str, str] | None:
@@ -624,10 +781,10 @@ def build_shared(events: dict[str, Any], guide: dict[str, Any], built_on: str) -
         body.append("</table></div>")
     body.append('<h2 id="map">会場マップ</h2>')
     body.append('<p class="mut">緯度経度から描いた縮尺付きの図です。点線は歩ける区間で、徒歩の分数を添えています。'
-                '離れたMGM Grandへの時間は右下の表にまとめました。会場名と駅名（■）を押すとGoogleマップが開きます。'
+                '離れたMGM Grandへの時間は地図の下の表にまとめました。会場名と駅名（赤い札）を押すとGoogleマップが開きます。'
                 '時間は直線距離の1.3倍を分速75mで割った推定です。ホテルの入口から会場の部屋までの移動（5〜15分）は含みません。'
                 'シャトル乗り場は2026年の場所が未公表のため、図にはまだ入れていません。</p>')
-    body.append(f'<div class="mapwrap">{venue_map(guide)}</div>')
+    body.append(f'<div class="mapwrap">{venue_map(guide)}</div>{time_board(guide)}')
     line = guide.get("monorail")
     if line:
         body.append(f'<p class="mut">モノレール: 駅間1〜4分、全線約15分、{line["headway_min"]}〜{line["headway_max"]}分間隔。'

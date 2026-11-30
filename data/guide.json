@@ -1235,7 +1235,8 @@
       "aliases": [
         "Harrah's/LINQ",
         "LINQ"
-      ]
+      ],
+      "label_dy": 10
     },
     {
       "id": "mono_lvcc",
@@ -1243,7 +1244,9 @@
       "name": "Las Vegas Convention Center",
       "lat": 36.1295,
       "lon": -115.1544,
-      "source": "https://en.wikipedia.org/wiki/Las_Vegas_Monorail"
+      "source": "https://en.wikipedia.org/wiki/Las_Vegas_Monorail",
+      "label_side": "left",
+      "label_dy": 12
     },
     {
       "id": "mono_westgate",
@@ -1262,78 +1265,6 @@
       "source": "https://nominatim.openstreetmap.org/search?format=json&q=Las+Vegas+Monorail+station+Las+Vegas"
     },
     {
-      "id": "strip1",
-      "kind": "strip",
-      "name": "Las Vegas Blvd 南端(Russell Rd付近)",
-      "lat": 36.0783,
-      "lon": -115.17288,
-      "source": "https://nominatim.openstreetmap.org/search?format=json&q=Las+Vegas+Boulevard&bounded=1&viewbox=..."
-    },
-    {
-      "id": "strip2",
-      "kind": "strip",
-      "name": "Las Vegas Blvd 南部",
-      "lat": 36.08796,
-      "lon": -115.17273,
-      "source": "https://nominatim.openstreetmap.org/search?format=json&q=Las+Vegas+Boulevard&bounded=1&viewbox=..."
-    },
-    {
-      "id": "strip3",
-      "kind": "strip",
-      "name": "Las Vegas Blvd MGM Grand西",
-      "lat": 36.10267,
-      "lon": -115.17312,
-      "source": "https://nominatim.openstreetmap.org/search?format=json&q=Las+Vegas+Boulevard&bounded=1&viewbox=..."
-    },
-    {
-      "id": "strip4",
-      "kind": "strip",
-      "name": "Las Vegas Blvd Tropicana〜Harmon間",
-      "lat": 36.10521,
-      "lon": -115.17279,
-      "source": "https://nominatim.openstreetmap.org/search?format=json&q=Las+Vegas+Boulevard&bounded=1&viewbox=..."
-    },
-    {
-      "id": "strip5",
-      "kind": "strip",
-      "name": "Las Vegas Blvd Venetian西",
-      "lat": 36.12071,
-      "lon": -115.17211,
-      "source": "https://nominatim.openstreetmap.org/search?format=json&q=Las+Vegas+Boulevard&bounded=1&viewbox=..."
-    },
-    {
-      "id": "strip6",
-      "kind": "strip",
-      "name": "Las Vegas Blvd Wynn付近",
-      "lat": 36.1261,
-      "lon": -115.16907,
-      "source": "https://nominatim.openstreetmap.org/search?format=json&q=Las+Vegas+Boulevard&bounded=1&viewbox=..."
-    },
-    {
-      "id": "strip7",
-      "kind": "strip",
-      "name": "Las Vegas Blvd Encore付近",
-      "lat": 36.12792,
-      "lon": -115.16778,
-      "source": "https://nominatim.openstreetmap.org/search?format=json&q=Las+Vegas+Boulevard&bounded=1&viewbox=..."
-    },
-    {
-      "id": "strip8",
-      "kind": "strip",
-      "name": "Las Vegas Blvd Sahara南",
-      "lat": 36.14066,
-      "lon": -115.15927,
-      "source": "https://nominatim.openstreetmap.org/search?format=json&q=Las+Vegas+Boulevard&bounded=1&viewbox=..."
-    },
-    {
-      "id": "strip9",
-      "kind": "strip",
-      "name": "Las Vegas Blvd Sahara Ave付近",
-      "lat": 36.14544,
-      "lon": -115.15634,
-      "source": "https://nominatim.openstreetmap.org/search?format=json&q=Las+Vegas+Boulevard&bounded=1&viewbox=..."
-    },
-    {
       "id": "las_t1",
       "kind": "airport",
       "name": "Harry Reid Intl T1 (Terminal 1 Valet, Level 0)",
@@ -1348,6 +1279,110 @@
       "lat": 36.08688,
       "lon": -115.13715,
       "source": "https://nominatim.openstreetmap.org/search?format=json&q=Harry+Reid+International+Airport+Terminal+3"
+    },
+    {
+      "id": "bellagio",
+      "kind": "landmark",
+      "name": "Bellagio",
+      "lat": 36.11229,
+      "lon": -115.17657,
+      "source": "https://www.openstreetmap.org/relation/1599958"
+    },
+    {
+      "id": "paris",
+      "kind": "landmark",
+      "name": "Paris",
+      "lat": 36.11222,
+      "lon": -115.17067,
+      "source": "https://www.openstreetmap.org/way/33974140"
+    },
+    {
+      "id": "cosmopolitan",
+      "kind": "landmark",
+      "name": "Cosmopolitan",
+      "lat": 36.11018,
+      "lon": -115.17408,
+      "source": "https://www.openstreetmap.org/way/134795273",
+      "label_side": "left"
+    },
+    {
+      "id": "planet_hollywood",
+      "kind": "landmark",
+      "name": "Planet Hollywood",
+      "lat": 36.11008,
+      "lon": -115.1713,
+      "source": "https://www.openstreetmap.org/way/134921373"
+    },
+    {
+      "id": "flamingo",
+      "kind": "landmark",
+      "name": "Flamingo",
+      "lat": 36.11642,
+      "lon": -115.1715,
+      "source": "https://www.openstreetmap.org/way/116761428",
+      "label_dy": -4
+    },
+    {
+      "id": "harrahs",
+      "kind": "landmark",
+      "name": "Harrah's",
+      "lat": 36.11932,
+      "lon": -115.17105,
+      "source": "https://www.openstreetmap.org/way/128622185",
+      "label_dy": -6
+    },
+    {
+      "id": "high_roller",
+      "kind": "landmark",
+      "name": "High Roller",
+      "lat": 36.11756,
+      "lon": -115.16816,
+      "source": "https://www.openstreetmap.org/way/402543930",
+      "icon": "wheel",
+      "label_dy": 10
+    },
+    {
+      "id": "palazzo",
+      "kind": "landmark",
+      "name": "The Palazzo",
+      "lat": 36.12418,
+      "lon": -115.16816,
+      "source": "https://www.openstreetmap.org/way/180584269",
+      "label_dy": 12
+    },
+    {
+      "id": "treasure_island",
+      "kind": "landmark",
+      "name": "Treasure Island",
+      "lat": 36.12456,
+      "lon": -115.17139,
+      "source": "https://www.openstreetmap.org/way/501647021",
+      "label_side": "left"
+    },
+    {
+      "id": "sphere",
+      "kind": "landmark",
+      "name": "Sphere",
+      "lat": 36.12124,
+      "lon": -115.16207,
+      "source": "https://www.openstreetmap.org/way/976405284",
+      "icon": "sphere"
+    },
+    {
+      "id": "park_mgm",
+      "kind": "landmark",
+      "name": "Park MGM",
+      "lat": 36.10473,
+      "lon": -115.17524,
+      "source": "https://www.openstreetmap.org/way/115080290"
+    },
+    {
+      "id": "t_mobile_arena",
+      "kind": "landmark",
+      "name": "T-Mobile Arena",
+      "lat": 36.10266,
+      "lon": -115.17819,
+      "source": "https://www.openstreetmap.org/way/364489406"
     }
   ],
   "day_flow": [
@@ -1437,7 +1472,9 @@
   "map_legs": [
     {
       "from": "encore",
-      "to": "wynn"
+      "to": "wynn",
+      "dx": -10,
+      "dy": 6
     },
     {
       "from": "wynn",
@@ -1672,6 +1709,377 @@
       "name": "Las Vegas South Premium Outlets",
       "kind": "spot",
       "maps_query": "Las Vegas South Premium Outlets"
+    }
+  ],
+  "map_frame": {
+    "north": 36.134,
+    "south": 36.098,
+    "west": -115.183,
+    "east": -115.1525
+  },
+  "map_streets": [
+    {
+      "id": "strip",
+      "name": "Las Vegas Blvd",
+      "kind": "strip",
+      "points": [
+        [36.09667, -115.17288],
+        [36.0977, -115.17302],
+        [36.09839, -115.17283],
+        [36.09903, -115.173],
+        [36.10282, -115.1729],
+        [36.1032, -115.17316],
+        [36.10447, -115.17279],
+        [36.10498, -115.17298],
+        [36.10862, -115.17294],
+        [36.10921, -115.17314],
+        [36.10983, -115.17289],
+        [36.11037, -115.17314],
+        [36.1116, -115.17291],
+        [36.1121, -115.17309],
+        [36.11335, -115.1728],
+        [36.11594, -115.17299],
+        [36.11649, -115.1728],
+        [36.11741, -115.17293],
+        [36.11948, -115.17267],
+        [36.12067, -115.17232],
+        [36.1218, -115.17159],
+        [36.12235, -115.17146],
+        [36.12578, -115.16904],
+        [36.1265, -115.16874],
+        [36.12712, -115.1681],
+        [36.12947, -115.16677],
+        [36.13031, -115.166],
+        [36.135, -115.16303]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "i15",
+      "name": "I-15",
+      "kind": "freeway",
+      "points": [
+        [36.09779, -115.18055],
+        [36.09947, -115.18069],
+        [36.10105, -115.18054],
+        [36.10146, -115.18074],
+        [36.10227, -115.18053],
+        [36.10266, -115.18085],
+        [36.10325, -115.18052],
+        [36.10528, -115.18086],
+        [36.10563, -115.18063],
+        [36.10665, -115.18084],
+        [36.10725, -115.18066],
+        [36.10788, -115.18072],
+        [36.1085, -115.18048],
+        [36.11146, -115.18083],
+        [36.11277, -115.18062],
+        [36.11355, -115.18085],
+        [36.11407, -115.18062],
+        [36.11693, -115.18085],
+        [36.11843, -115.1805],
+        [36.11901, -115.18086],
+        [36.11998, -115.18065],
+        [36.12071, -115.18067],
+        [36.12099, -115.18084],
+        [36.1218, -115.18061],
+        [36.12422, -115.18071],
+        [36.12592, -115.18057],
+        [36.12721, -115.18083],
+        [36.12863, -115.18045],
+        [36.12906, -115.18062],
+        [36.12974, -115.18043],
+        [36.13024, -115.18056],
+        [36.13255, -115.18014],
+        [36.13344, -115.17956],
+        [36.13411, -115.17963],
+        [36.13507, -115.17886]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "koval",
+      "name": "Koval Ln",
+      "kind": "street",
+      "points": [
+        [36.09792, -115.16387],
+        [36.1223, -115.16409]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "paradise",
+      "name": "Paradise Rd",
+      "kind": "street",
+      "points": [
+        [36.10462, -115.15103],
+        [36.11762, -115.15496],
+        [36.12591, -115.15485],
+        [36.12728, -115.15501],
+        [36.12895, -115.15478],
+        [36.1355, -115.15489]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "sinatra",
+      "name": "Frank Sinatra Dr",
+      "kind": "street",
+      "points": [
+        [36.0966, -115.18013],
+        [36.09838, -115.18006],
+        [36.10008, -115.17952],
+        [36.10162, -115.17932],
+        [36.10371, -115.17996],
+        [36.1047, -115.1801],
+        [36.10537, -115.17993],
+        [36.11225, -115.17999],
+        [36.11457, -115.1793],
+        [36.11564, -115.17967],
+        [36.11757, -115.18003],
+        [36.12054, -115.18002]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "dean_martin",
+      "name": "Dean Martin Dr",
+      "kind": "street",
+      "points": [
+        [36.09682, -115.18135],
+        [36.09839, -115.1813],
+        [36.10026, -115.18298],
+        [36.10083, -115.1831],
+        [36.1013, -115.18306],
+        [36.10195, -115.18262],
+        [36.10255, -115.18172],
+        [36.10327, -115.18131],
+        [36.11093, -115.18126],
+        [36.11156, -115.18137],
+        [36.11222, -115.18191],
+        [36.11287, -115.18286],
+        [36.11346, -115.18335],
+        [36.11471, -115.18345],
+        [36.11583, -115.18316],
+        [36.11817, -115.18185],
+        [36.11991, -115.1813],
+        [36.12062, -115.1803]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "sammy_davis",
+      "name": "Sammy Davis Jr Dr",
+      "kind": "street",
+      "points": [
+        [36.12074, -115.18008],
+        [36.13538, -115.17061]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "tropicana",
+      "name": "Tropicana Ave",
+      "kind": "street",
+      "points": [
+        [36.10098, -115.18728],
+        [36.10068, -115.18331],
+        [36.10074, -115.18145],
+        [36.10093, -115.18069],
+        [36.10074, -115.18006],
+        [36.10079, -115.17838],
+        [36.10095, -115.17789],
+        [36.1007, -115.17658],
+        [36.10097, -115.17601],
+        [36.10076, -115.17541],
+        [36.10095, -115.17462],
+        [36.10079, -115.17422],
+        [36.10078, -115.17185],
+        [36.10098, -115.17101],
+        [36.1008, -115.16829],
+        [36.10094, -115.16713],
+        [36.10081, -115.1664],
+        [36.10098, -115.16229],
+        [36.10079, -115.16049],
+        [36.10093, -115.15982],
+        [36.10097, -115.15655],
+        [36.10086, -115.15553],
+        [36.10101, -115.15481],
+        [36.10088, -115.15357],
+        [36.10106, -115.1533],
+        [36.10089, -115.15224],
+        [36.101, -115.15151]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "harmon",
+      "name": "Harmon Ave",
+      "kind": "street",
+      "points": [
+        [36.10847, -115.18737],
+        [36.10817, -115.18492],
+        [36.10812, -115.17906],
+        [36.10819, -115.1784],
+        [36.1092, -115.17606],
+        [36.10923, -115.17471],
+        [36.10913, -115.17356],
+        [36.10825, -115.17234],
+        [36.10803, -115.17107],
+        [36.10812, -115.16965],
+        [36.10795, -115.16473],
+        [36.10801, -115.15136]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "flamingo",
+      "name": "Flamingo Rd",
+      "kind": "street",
+      "points": [
+        [36.11522, -115.18725],
+        [36.11433, -115.18312],
+        [36.11438, -115.18136],
+        [36.1148, -115.17777],
+        [36.11481, -115.17473],
+        [36.11463, -115.17389],
+        [36.11475, -115.17236],
+        [36.11461, -115.16986],
+        [36.11468, -115.16855],
+        [36.1145, -115.16589],
+        [36.11459, -115.16443],
+        [36.11442, -115.16291],
+        [36.11434, -115.15968],
+        [36.11444, -115.15888],
+        [36.11427, -115.15535],
+        [36.11436, -115.15302],
+        [36.11456, -115.15263],
+        [36.11466, -115.15139]
+      ],
+      "source": "https://www.openstreetmap.org/",
+      "label_at": 0.75
+    },
+    {
+      "id": "spring_mountain",
+      "name": "Spring Mountain Rd",
+      "kind": "street",
+      "points": [
+        [36.12639, -115.18615],
+        [36.12628, -115.18519],
+        [36.12637, -115.18395],
+        [36.12619, -115.18243],
+        [36.1263, -115.18005],
+        [36.1261, -115.17976],
+        [36.12613, -115.17766],
+        [36.12598, -115.17726],
+        [36.12586, -115.17519],
+        [36.12562, -115.17449],
+        [36.12549, -115.16946]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "sands",
+      "name": "Sands Ave",
+      "kind": "street",
+      "points": [
+        [36.12546, -115.16924],
+        [36.1253, -115.16813],
+        [36.12464, -115.16695],
+        [36.12286, -115.16585],
+        [36.1225, -115.16528],
+        [36.12238, -115.16466],
+        [36.12227, -115.15906],
+        [36.12136, -115.15616],
+        [36.12124, -115.1551]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "desert_inn",
+      "name": "Desert Inn Rd",
+      "kind": "street",
+      "points": [
+        [36.13, -115.18733],
+        [36.13006, -115.18618],
+        [36.12973, -115.18438],
+        [36.12999, -115.18373],
+        [36.12974, -115.18317],
+        [36.12982, -115.18199],
+        [36.13005, -115.18132],
+        [36.13002, -115.1777],
+        [36.12971, -115.17651],
+        [36.12953, -115.17483],
+        [36.12996, -115.16387],
+        [36.12957, -115.16237],
+        [36.12971, -115.15727],
+        [36.12941, -115.15151]
+      ],
+      "source": "https://www.openstreetmap.org/",
+      "label_at": 0.25
+    },
+    {
+      "id": "convention_center",
+      "name": "Convention Center Dr",
+      "kind": "street",
+      "points": [
+        [36.13251, -115.16453],
+        [36.13235, -115.1636],
+        [36.13228, -115.15495]
+      ],
+      "source": "https://www.openstreetmap.org/"
+    },
+    {
+      "id": "monorail",
+      "name": "Las Vegas Monorail",
+      "kind": "monorail",
+      "points": [
+        [36.10271, -115.16773],
+        [36.10304, -115.16767],
+        [36.10364, -115.16723],
+        [36.10401, -115.16712],
+        [36.10513, -115.16739],
+        [36.1057, -115.16745],
+        [36.11096, -115.16746],
+        [36.11393, -115.16727],
+        [36.11412, -115.16733],
+        [36.1143, -115.16749],
+        [36.11454, -115.16826],
+        [36.11474, -115.1685],
+        [36.11491, -115.16857],
+        [36.11558, -115.16849],
+        [36.11799, -115.16853],
+        [36.11834, -115.16844],
+        [36.11931, -115.16845],
+        [36.11958, -115.16839],
+        [36.11982, -115.16818],
+        [36.11995, -115.16782],
+        [36.11991, -115.1646],
+        [36.11999, -115.16423],
+        [36.12019, -115.16403],
+        [36.12037, -115.16399],
+        [36.12105, -115.16409],
+        [36.12194, -115.1641],
+        [36.12218, -115.16397],
+        [36.12232, -115.16372],
+        [36.12226, -115.15949],
+        [36.12205, -115.15563],
+        [36.12211, -115.15531],
+        [36.12226, -115.15508],
+        [36.12246, -115.15494],
+        [36.12274, -115.1549],
+        [36.12762, -115.15488],
+        [36.12794, -115.1548],
+        [36.1286, -115.15445],
+        [36.12884, -115.1544],
+        [36.12993, -115.15439],
+        [36.13072, -115.15461],
+        [36.13432, -115.1545],
+        [36.13463, -115.15437],
+        [36.13483, -115.15417],
+        [36.1355, -115.15298]
+      ],
+      "source": "https://www.openstreetmap.org/"
     }
   ]
 }

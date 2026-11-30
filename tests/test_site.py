@@ -100,13 +100,42 @@ class SharedPageTests(unittest.TestCase):
         self.assertIn("North駅→South駅", html)
         self.assertIn("query=North+Station%2C+Las+Vegas+Monorail", html)
         self.assertIn("路線・所要は未公表", html)
+        self.assertIn('class="stn-tag"', html)
+        self.assertIn(">North駅</text>", html)
 
-    def test_map_embeds_walking_legs_and_time_board(self):
+    def test_map_draws_streets_rail_and_landmarks_inside_the_frame(self):
+        osm = "https://www.openstreetmap.org/"
+        streets = [{"id": "strip", "name": "Las Vegas Blvd", "kind": "strip", "points": [[36.09, -115.172], [36.13, -115.170]], "source": osm},
+                   {"id": "fl", "name": "Flamingo Rd", "kind": "street", "points": [[36.115, -115.19], [36.115, -115.15]], "source": osm},
+                   {"id": "i15", "name": "I-15", "kind": "freeway", "points": [[36.09, -115.18], [36.13, -115.178]], "source": osm},
+                   {"id": "mono", "name": "Monorail", "kind": "monorail", "points": [[36.10, -115.168], [36.12, -115.168]], "source": osm}]
+        points = [{"id": "sphere", "kind": "landmark", "name": "Sphere", "icon": "sphere", "lat": 36.121, "lon": -115.162, "source": osm},
+                  {"id": "far", "kind": "landmark", "name": "Far Away", "lat": 36.20, "lon": -115.17, "source": osm}]
+        frame = {"north": 36.13, "south": 36.095, "west": -115.185, "east": -115.155}
+        html = build_shared(events(), guide(map_streets=streets, map_points=points, map_frame=frame), "2026-10-07")
+        self.assertIn('class="strip"', html)
+        self.assertIn(">Flamingo Rd</text>", html)
+        self.assertIn('class="shield"', html)
+        self.assertIn('class="rail"', html)
+        self.assertIn(">Sphere</text>", html)
+        self.assertNotIn("Far Away", html)
+        self.assertIn("© OpenStreetMap contributors", html)
+
+    def test_map_streets_need_points_and_a_source(self):
+        bad = [{"id": "x", "name": "X", "kind": "street", "points": [[36.1, -115.1]], "source": "https://www.openstreetmap.org/"}]
+        with self.assertRaises(ValidationError):
+            validate_guide(guide(map_streets=bad))
+        with self.assertRaises(ValidationError):
+            validate_guide(guide(map_streets=[dict(bad[0], points=[[36.1, -115.1], [36.2, -115.1]], kind="river")]))
+
+    def test_map_embeds_walking_legs_and_time_board_below(self):
         g = guide(map_legs=[{"from": "venetian", "to": "mgm"}], map_board={"to": "mgm"})
         html = build_shared(events(), g, "2026-10-07")
         self.assertIn('class="leg"', html)
         self.assertIn("徒歩38分", html)
         self.assertIn("MGM Grandまで", html)
+        self.assertGreater(html.index("MGM Grandまで"), html.index("</svg>"))
+        self.assertIn('<table class="board">', html)
 
 
     def test_place_names_render_as_linked_stickers(self):
